@@ -154,7 +154,7 @@ Lectura honesta:
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements-dev.txt
 ruff check app tests
-pytest --cov                 # 105 pruebas offline, cobertura 95 %
+pytest --cov                 # 105 pruebas offline, cobertura 94 % en CI
 pytest -m e2e                # 4 pruebas contra la pila real (API + Ollama levantados)
 ```
 

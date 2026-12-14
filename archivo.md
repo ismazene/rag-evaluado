@@ -10,7 +10,7 @@ Leer esto primero: resume la sesión que llevó el proyecto a v1.0. Lo de debajo
 - **Validación**: `evals/holdout.jsonl` + `evals/holdout/` (biblioteca Lumen .md y gimnasio Vértice .txt), evaluado con 3 documentos indexados. v1.0: 25/25. Versión original: 92 % y 1/7 inventada. No ajustar nada mirando este conjunto: si se usa para decidir, deja de ser validación.
 - **API**: `GET/DELETE /api/documents`, re-subida sustituye fragmentos antiguos, subida por bloques con límite, nombres saneados, 409 en evaluación concurrente, `API_KEY` opcional, operaciones bloqueantes en threadpool, `reason`/`latency_ms`/`retrieval` en `/api/ask`.
 - **Docker**: usuario no root (uid 1000), sin `--reload`, healthchecks, volumen `hf_cache` nuevo. Un `data/chroma` creado por la imagen antigua (root) no es escribible: borrarlo y reindexar.
-- **Pruebas**: pytest, 105 offline (95 % cobertura, Hypothesis) + 4 e2e (`pytest -m e2e`, con `RAG_API_URL`). CI en `.github/workflows/ci.yml` (no ejecutado todavía en GitHub: falta push).
+- **Pruebas**: pytest, 105 offline (94 % de cobertura en CI, Hypothesis) + 4 e2e (`pytest -m e2e`, con `RAG_API_URL`). CI en `.github/workflows/ci.yml` (no ejecutado todavía en GitHub: falta push).
 - **UI**: panel y chat rediseñados (oscuro + dorado, sin marcas de terceros), lista/borrado de documentos, citas clicables, tabla de resultados por caso. Verificado en Chrome contra la API real.
 - Pendiente: sinónimos (`orbe-09`), corpus público real, juez independiente, licencia, push (solo si Ismael lo pide).
 
