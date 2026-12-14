@@ -1,0 +1,25 @@
+{"id":"val-01","question":"¿Cuántos libros puedo tener prestados al mismo tiempo en la biblioteca?","reference_answer":"8 libros","should_abstain":false,"evidence_terms":["8 libros"]}
+{"id":"val-02","question":"¿Cuánto tiempo dura el préstamo de un libro?","reference_answer":"21 días","should_abstain":false,"evidence_terms":["21 días"]}
+{"id":"val-03","question":"¿Cuántas veces se puede renovar un préstamo?","reference_answer":"dos veces","should_abstain":false,"evidence_terms":["dos veces"]}
+{"id":"val-04","question":"¿Qué pasa si devuelvo un libro tarde en la biblioteca?","reference_answer":"Se suspende el préstamo 2 días por cada día de retraso","should_abstain":false,"evidence_terms":["2 días"]}
+{"id":"val-05","question":"¿A qué hora cierra la sala de lectura de la biblioteca entre semana?","reference_answer":"21:00","should_abstain":false,"evidence_terms":["21:00"]}
+{"id":"val-06","question":"¿Qué horario tiene la biblioteca en agosto?","reference_answer":"de 09:00 a 14:00","should_abstain":false,"evidence_terms":["09:00 a 14:00"]}
+{"id":"val-07","question":"¿Cómo se llama la red wifi de la biblioteca?","reference_answer":"LUMEN-LECTORES","should_abstain":false,"evidence_terms":["LUMEN-LECTORES"]}
+{"id":"val-08","question":"¿Cuánto cuesta cada página impresa cuando se supera el límite gratuito?","reference_answer":"0,10 euros","should_abstain":false,"evidence_terms":["0,10 euros"]}
+{"id":"val-09","question":"¿Para cuántas personas como máximo se puede reservar una sala de estudio?","reference_answer":"6 personas","should_abstain":false,"evidence_terms":["6 personas"]}
+{"id":"val-10","question":"¿Cuál es el teléfono de información de la biblioteca?","reference_answer":"900 000 123","should_abstain":false,"evidence_terms":["900 000 123"]}
+{"id":"val-11","question":"¿Cuánto cuesta la cuota mensual del gimnasio?","reference_answer":"34 euros","should_abstain":false,"evidence_terms":["34 euros"]}
+{"id":"val-12","question":"¿Qué días está cerrado el gimnasio?","reference_answer":"el 25 de diciembre y el 1 de enero","should_abstain":false,"evidence_terms":["25 de diciembre","1 de enero"]}
+{"id":"val-13","question":"¿Con cuánta antelación se pueden reservar las clases dirigidas?","reference_answer":"48 horas","should_abstain":false,"evidence_terms":["48 horas"]}
+{"id":"val-14","question":"¿Cuál es el aforo de cada clase del gimnasio?","reference_answer":"25 personas","should_abstain":false,"evidence_terms":["25 personas"]}
+{"id":"val-15","question":"¿A qué temperatura está la piscina?","reference_answer":"28 grados","should_abstain":false,"evidence_terms":["28 grados"]}
+{"id":"val-16","question":"¿Con cuántos días de antelación hay que avisar para darse de baja del gimnasio?","reference_answer":"15 días","should_abstain":false,"evidence_terms":["15 días"]}
+{"id":"val-17","question":"¿Desde qué edad se puede usar la sala de musculación?","reference_answer":"16 años","should_abstain":false,"evidence_terms":["16 años"]}
+{"id":"val-18","question":"¿Cuánto cuesta la matrícula del gimnasio?","reference_answer":"20 euros","should_abstain":false,"evidence_terms":["20 euros"]}
+{"id":"val-19","question":"¿Cuánto cuesta la cuota anual del gimnasio?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"val-20","question":"¿La biblioteca presta libros electrónicos?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"val-21","question":"¿Cuál es la dirección postal de la biblioteca?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"val-22","question":"¿El gimnasio tiene parking para clientes?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"val-23","question":"¿Quién es el director de la biblioteca?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"val-24","question":"¿Cuántas calorías se queman en una clase de spinning?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"val-25","question":"¿Qué multa económica hay que pagar en Orbe por superar el límite de la API?","reference_answer":"","should_abstain":true,"evidence_terms":[]}

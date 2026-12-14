@@ -1,6 +1,6 @@
 {
   "project": "RAG Evaluado",
-  "updated_at": "2026-10-16T15:21:18.683935+00:00",
+  "updated_at": "2026-12-14T17:09:47.051382+01:00",
   "agents": {
     "primary": 1,
     "delegated": 0,
@@ -42,9 +42,9 @@
     }
   },
   "current": {
-    "title": "Evaluación completada · resultados actualizados",
-    "state": "En curso",
-    "detail": "La pasada terminó. Se guardaron las métricas y el dashboard ya compara esta ejecución con las anteriores."
+    "title": "Versión 1.0 · medida y validada",
+    "state": "Completado",
+    "detail": "Fragmentos por sección y búsqueda híbrida (vectorial + BM25). 94,3 % de acierto en Orbe y 25/25 en el conjunto de validación, sin respuestas inventadas."
   },
   "stages": [
     {
@@ -55,7 +55,7 @@
     {
       "name": "Ingesta y recuperación",
       "state": "Completado",
-      "detail": "Demo document indexed in ChromaDB; multilingual embeddings downloaded."
+      "detail": "Fragmentos por sección Markdown y frases completas; búsqueda híbrida vectorial + BM25 con fusión RRF."
     },
     {
       "name": "Construcción Docker",
@@ -75,7 +75,7 @@
     {
       "name": "Evaluación y métricas",
       "state": "Completado",
-      "detail": "35 casos medidos con umbral 0.75; informe guardado en reports/latest.json."
+      "detail": "35 casos de desarrollo + 25 de validación con documentos no vistos; informes en reports/experimentos."
     },
     {
       "name": "Chat RAG para usuarios",
@@ -84,13 +84,13 @@
     },
     {
       "name": "CI y publicación",
-      "state": "Pendiente",
-      "detail": "Git y remoto aún no configurados."
+      "state": "Completado",
+      "detail": "GitHub Actions: lint (ruff), 105 pruebas con cobertura mínima del 85 % y construcción de la imagen Docker."
     },
     {
       "name": "Pruebas offline",
       "state": "Completado",
-      "detail": "Ada ejecutó 8 pruebas unitarias offline: 8 correctas. Verificó además que el dataset temporal no cambia el estado ni el historial del dashboard."
+      "detail": "105 pruebas offline (incluidas pruebas por propiedades con Hypothesis) y 4 pruebas extremo a extremo contra la pila real."
     }
   ],
   "files": [
@@ -101,87 +101,132 @@
     "app/retrieval/answer.py",
     "app/evaluation/runner.py",
     "app/static/index.html",
-    "evals/manual_demo.md",
+    "app/static/chat.html",
     "evals/dataset.jsonl",
+    "evals/holdout.jsonl",
+    "tests/",
+    ".github/workflows/ci.yml",
     "Dockerfile",
     "compose.yaml",
     "README.md",
-    "archivo.md",
-    "app/static/chat.html",
-    "tests/test_ingestion_chunking.py",
-    "tests/test_evaluation_metrics.py"
+    "archivo.md"
   ],
   "activity": [
     {
-      "time": "15:21",
-      "text": "Evaluación guardada: umbral 0.75, acierto 45.7%, falsas abstenciones 24.1%."
+      "time": "17:09",
+      "text": "Versión 1.0: búsqueda híbrida, validación con documentos nuevos, 109 pruebas y CI."
     },
     {
-      "time": "15:18",
+      "time": "16:07",
+      "text": "Evaluación guardada: umbral 0.75, acierto 57.1%, falsas abstenciones 3.5%."
+    },
+    {
+      "time": "16:03",
       "text": "Evaluación automática iniciada desde el proyecto."
     },
     {
-      "time": "15:11",
+      "time": "15:41",
+      "text": "Evaluación guardada: umbral 0.75, acierto 57.1%, falsas abstenciones 3.5%."
+    },
+    {
+      "time": "15:37",
       "text": "Evaluación automática iniciada desde el proyecto."
     },
     {
-      "time": "17:37",
+      "time": "15:37",
+      "text": "Evaluación guardada: umbral 0.75, acierto 71.4%, falsas abstenciones 3.5%."
+    },
+    {
+      "time": "15:33",
       "text": "Evaluación automática iniciada desde el proyecto."
     },
     {
-      "time": "18:34",
-      "text": "Verificación final: JavaScript del dashboard válido, dashboard/chat/API responden HTTP 200 y el contador muestra 0 agentes activos."
-    },
-    {
-      "time": "18:33",
-      "text": "El contador de agentes activos ahora se calcula desde el estado real de cada oficina; al cerrar esta sesión marca 0 activos."
-    },
-    {
-      "time": "18:31",
-      "text": "Ada completó la revisión del runner: 8 pruebas offline correctas; dataset, informes e historial del dashboard quedaron intactos."
+      "time": "15:32",
+      "text": "Evaluación guardada: umbral 0.75, acierto 57.1%, falsas abstenciones 3.5%."
     }
   ],
   "evaluation": {
     "total_cases": 35,
-    "accuracy_rate": 0.4571,
-    "answerable_mean_token_f1": 0.3604,
+    "accuracy_rate": 0.5714,
+    "answerable_mean_token_f1": 0.4956,
     "citation_coverage": 1.0,
-    "citation_evidence_anchor_rate": 0.6897,
+    "citation_evidence_anchor_rate": 0.9655,
     "unsupported_answer_rate_on_unanswerable": 0.0,
     "correct_abstention_rate": 1.0,
-    "false_abstention_rate_on_answerable": 0.2414,
+    "false_abstention_rate_on_answerable": 0.0345,
     "faithfulness_judge_rate": null,
     "faithfulness_judged_count": 0,
     "model": "qwen2.5:3b",
     "judge": "not run",
     "history": [
       {
-        "name": "Umbral 0,45 · inicial",
-        "threshold": 0.45,
+        "name": "Oct · umbral 0,45",
         "accuracy_rate": 0.2286,
+        "accuracy_rate_recall": 0.2286,
         "answerable_mean_token_f1": 0.0527,
         "citation_evidence_anchor_rate": 0.069,
-        "false_abstention_rate_on_answerable": 0.931
+        "false_abstention_rate_on_answerable": 0.931,
+        "unsupported_answer_rate_on_unanswerable": 0.0
       },
       {
-        "name": "Umbral 0,75 · actual",
-        "threshold": 0.75,
+        "name": "Oct · umbral 0,75",
         "accuracy_rate": 0.3429,
+        "accuracy_rate_recall": 0.5143,
         "answerable_mean_token_f1": 0.2129,
         "citation_evidence_anchor_rate": 0.4483,
-        "false_abstention_rate_on_answerable": 0.5517
+        "false_abstention_rate_on_answerable": 0.5517,
+        "unsupported_answer_rate_on_unanswerable": 0.0
       },
       {
-        "name": "Umbral 0.75 · 16/10 15:21",
-        "threshold": 0.75,
+        "name": "E0 · corrección de citas (línea base)",
         "accuracy_rate": 0.4571,
+        "accuracy_rate_recall": 0.7429,
         "answerable_mean_token_f1": 0.3604,
         "citation_evidence_anchor_rate": 0.6897,
-        "false_abstention_rate_on_answerable": 0.2414
+        "false_abstention_rate_on_answerable": 0.2414,
+        "unsupported_answer_rate_on_unanswerable": 0.0
+      },
+      {
+        "name": "E1 · fragmentos por sección",
+        "accuracy_rate": 0.4857,
+        "accuracy_rate_recall": 0.8571,
+        "answerable_mean_token_f1": 0.4206,
+        "citation_evidence_anchor_rate": 0.8621,
+        "false_abstention_rate_on_answerable": 0.1379,
+        "unsupported_answer_rate_on_unanswerable": 0.0
+      },
+      {
+        "name": "E2 · búsqueda híbrida",
+        "accuracy_rate": 0.5714,
+        "accuracy_rate_recall": 0.9429,
+        "answerable_mean_token_f1": 0.4956,
+        "citation_evidence_anchor_rate": 0.9655,
+        "false_abstention_rate_on_answerable": 0.0345,
+        "unsupported_answer_rate_on_unanswerable": 0.0
+      },
+      {
+        "name": "E3 · prompt de sistema (descartado)",
+        "accuracy_rate": 0.7143,
+        "accuracy_rate_recall": 0.8571,
+        "answerable_mean_token_f1": 0.6235,
+        "citation_evidence_anchor_rate": 0.9655,
+        "false_abstention_rate_on_answerable": 0.0345,
+        "unsupported_answer_rate_on_unanswerable": 0.1667
+      },
+      {
+        "name": "v1.0 · versión final",
+        "accuracy_rate": 0.5714,
+        "accuracy_rate_recall": 0.9429,
+        "answerable_mean_token_f1": 0.4956,
+        "citation_evidence_anchor_rate": 0.9655,
+        "false_abstention_rate_on_answerable": 0.0345,
+        "unsupported_answer_rate_on_unanswerable": 0.0
       }
     ],
     "run_state": "completed",
-    "run_finished_at": "2026-10-16T15:21:18.683911+00:00",
-    "run_started_at": "2026-10-16T15:18:16.788718+00:00"
+    "run_finished_at": "2026-12-14T16:07:40.559986+00:00",
+    "run_started_at": "2026-12-14T16:03:08.061088+00:00",
+    "accuracy_rate_recall": 0.9429,
+    "answerable_mean_reference_recall": 0.9569
   }
 }

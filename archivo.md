@@ -1,5 +1,19 @@
 # Diario y estado de RAG Evaluado
 
+## v1.0 · 14 de diciembre de 2026 (Claude Code)
+
+Leer esto primero: resume la sesión que llevó el proyecto a v1.0. Lo de debajo es la bitácora anterior (octubre) y se conserva como historia; donde contradiga esto, manda esta sección.
+
+- Carpeta activa: `Desktop\PROYECTOS_CLAUDE\rag-evaluado` (clonada desde GitHub; la copia de OneDrive ya no existía).
+- **Métrica**: se añadió `accuracy_rate_recall` (contiene la referencia, ≤ 300 caracteres) porque el F1 ≥ 0,45 penalizaba respuestas correctas en frase completa. `accuracy_rate` se mantiene con su significado original.
+- **Experimentos** (uno por pasada, informes en `reports/experimentos/`): E0 línea base 74,3 % → E1 fragmentos por sección 85,7 % → E2 búsqueda híbrida BM25 + RRF 94,3 % (falsas abstenciones 3,4 %, 0 inventadas). E3 (prompt de sistema "breve") inventó 1/6 y se descartó; E3b deja el prompt original y solo endurece el parser.
+- **Validación**: `evals/holdout.jsonl` + `evals/holdout/` (biblioteca Lumen .md y gimnasio Vértice .txt), evaluado con 3 documentos indexados. v1.0: 25/25. Versión original: 92 % y 1/7 inventada. No ajustar nada mirando este conjunto: si se usa para decidir, deja de ser validación.
+- **API**: `GET/DELETE /api/documents`, re-subida sustituye fragmentos antiguos, subida por bloques con límite, nombres saneados, 409 en evaluación concurrente, `API_KEY` opcional, operaciones bloqueantes en threadpool, `reason`/`latency_ms`/`retrieval` en `/api/ask`.
+- **Docker**: usuario no root (uid 1000), sin `--reload`, healthchecks, volumen `hf_cache` nuevo. Un `data/chroma` creado por la imagen antigua (root) no es escribible: borrarlo y reindexar.
+- **Pruebas**: pytest, 105 offline (95 % cobertura, Hypothesis) + 4 e2e (`pytest -m e2e`, con `RAG_API_URL`). CI en `.github/workflows/ci.yml` (no ejecutado todavía en GitHub: falta push).
+- **UI**: panel y chat rediseñados (oscuro + dorado, sin marcas de terceros), lista/borrado de documentos, citas clicables, tabla de resultados por caso. Verificado en Chrome contra la API real.
+- Pendiente: sinónimos (`orbe-09`), corpus público real, juez independiente, licencia, push (solo si Ismael lo pide).
+
 Este es el registro de continuidad del proyecto. Léelo antes de modificar código. El usuario pidió autonomía, documentación persistente y que el dashboard muestre el avance para no tener que preguntar por el estado.
 
 Última actualización: 14 de octubre de 2026, 18:33 (Europe/Madrid).

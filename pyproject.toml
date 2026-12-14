@@ -1,0 +1,23 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["e2e: necesita la pila real (API + Ollama con el modelo descargado)"]
+addopts = "-m 'not e2e'"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["app/static/*"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC"]
+# B008: Depends/File en parámetros es el patrón de FastAPI. ASYNC240: operaciones de ficheros locales triviales.
+ignore = ["S101", "S311", "B008", "B905", "ASYNC240"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B", "UP012"]

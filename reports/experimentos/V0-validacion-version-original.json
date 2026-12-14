@@ -1,0 +1,535 @@
+{
+  "total_cases": 25,
+  "accuracy_rate": 0.6,
+  "accuracy_rate_recall": 0.92,
+  "answerable_mean_reference_recall": 0.9722,
+  "answerable_mean_token_f1": 0.4912,
+  "citation_coverage": 1.0,
+  "citation_evidence_anchor_rate": 0.9444,
+  "faithfulness_judge_rate": null,
+  "faithfulness_judged_count": 0,
+  "unsupported_answer_rate_on_unanswerable": 0.1429,
+  "correct_abstention_rate": 0.8571,
+  "false_abstention_rate_on_answerable": 0.0,
+  "correctness_rule": "An answerable response is correct when token F1 >= 0.45; an unanswerable response is correct when it abstains.",
+  "correctness_rule_recall": "accuracy_rate_recall: an answerable response is correct when it contains every content word of the reference and is at most 300 characters; an unanswerable one when it abstains.",
+  "faithfulness_note": "The local Ollama model judges its own answers, so this score is a useful signal, not an independent ground truth.",
+  "generated_at": "2026-12-14T15:50:37.604160+00:00",
+  "model": "qwen2.5:3b",
+  "results": [
+    {
+      "id": "val-01",
+      "question": "¿Cuántos libros puedo tener prestados al mismo tiempo en la biblioteca?",
+      "answer": "8",
+      "reference_answer": "8 libros",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": true,
+      "correct_recall": false,
+      "answer_token_f1": 0.6666666666666666,
+      "reference_recall": 0.5,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "biblioteca_lumen.md",
+          "page": 1,
+          "text": "# Guía de la Biblioteca Municipal Lumen La Biblioteca Lumen es una biblioteca ficticia creada como conjunto de validación. Ningún dato de esta guía es real. ## Carné y préstamo El carné de lector es gratuito y se obtiene presentando un documento de identidad. Cada persona puede llevarse en préstamo hasta 8 libros a la vez. El préstamo de libros dura 21 días y se puede renovar dos veces, siempre que nadie haya reservado el ejemplar. Las películas en DVD se prestan durante 7 días. ## Retrasos Por cada día de retraso en la devolución se suspende el préstamo durante 2 días. No se cobran multas económicas. ## Horario La sala de lectura abre de lunes a sábado, de 08:30 a 21:00. En agosto solo abre por las mañanas, de 09:00 a 14:00. Los domingos permanece cerrada. ## Servicios La biblioteca ofrece wifi gratuito con la red LUMEN-LECTORES. Cada lector puede imprimir hasta 20 páginas al mes sin co"
+        }
+      ]
+    },
+    {
+      "id": "val-02",
+      "question": "¿Cuánto tiempo dura el préstamo de un libro?",
+      "answer": "El préstamo de libros dura 21 días y se puede renovar dos veces, siempre que nadie haya reservado el ejemplar.",
+      "reference_answer": "21 días",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.18181818181818182,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "biblioteca_lumen.md",
+          "page": 1,
+          "text": "# Guía de la Biblioteca Municipal Lumen La Biblioteca Lumen es una biblioteca ficticia creada como conjunto de validación. Ningún dato de esta guía es real. ## Carné y préstamo El carné de lector es gratuito y se obtiene presentando un documento de identidad. Cada persona puede llevarse en préstamo hasta 8 libros a la vez. El préstamo de libros dura 21 días y se puede renovar dos veces, siempre que nadie haya reservado el ejemplar. Las películas en DVD se prestan durante 7 días. ## Retrasos Por cada día de retraso en la devolución se suspende el préstamo durante 2 días. No se cobran multas económicas. ## Horario La sala de lectura abre de lunes a sábado, de 08:30 a 21:00. En agosto solo abre por las mañanas, de 09:00 a 14:00. Los domingos permanece cerrada. ## Servicios La biblioteca ofrece wifi gratuito con la red LUMEN-LECTORES. Cada lector puede imprimir hasta 20 páginas al mes sin co"
+        }
+      ]
+    },
+    {
+      "id": "val-03",
+      "question": "¿Cuántas veces se puede renovar un préstamo?",
+      "answer": "Se puede renovar dos veces.",
+      "reference_answer": "dos veces",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": 0.5714285714285715,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "biblioteca_lumen.md",
+          "page": 1,
+          "text": "# Guía de la Biblioteca Municipal Lumen La Biblioteca Lumen es una biblioteca ficticia creada como conjunto de validación. Ningún dato de esta guía es real. ## Carné y préstamo El carné de lector es gratuito y se obtiene presentando un documento de identidad. Cada persona puede llevarse en préstamo hasta 8 libros a la vez. El préstamo de libros dura 21 días y se puede renovar dos veces, siempre que nadie haya reservado el ejemplar. Las películas en DVD se prestan durante 7 días. ## Retrasos Por cada día de retraso en la devolución se suspende el préstamo durante 2 días. No se cobran multas económicas. ## Horario La sala de lectura abre de lunes a sábado, de 08:30 a 21:00. En agosto solo abre por las mañanas, de 09:00 a 14:00. Los domingos permanece cerrada. ## Servicios La biblioteca ofrece wifi gratuito con la red LUMEN-LECTORES. Cada lector puede imprimir hasta 20 páginas al mes sin co"
+        }
+      ]
+    },
+    {
+      "id": "val-04",
+      "question": "¿Qué pasa si devuelvo un libro tarde en la biblioteca?",
+      "answer": "Si devuelvo un libro tarde, el préstamo de libros se suspende durante 2 días por cada día de retraso en la devolución.",
+      "reference_answer": "Se suspende el préstamo 2 días por cada día de retraso",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": 0.6666666666666666,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "biblioteca_lumen.md",
+          "page": 1,
+          "text": "# Guía de la Biblioteca Municipal Lumen La Biblioteca Lumen es una biblioteca ficticia creada como conjunto de validación. Ningún dato de esta guía es real. ## Carné y préstamo El carné de lector es gratuito y se obtiene presentando un documento de identidad. Cada persona puede llevarse en préstamo hasta 8 libros a la vez. El préstamo de libros dura 21 días y se puede renovar dos veces, siempre que nadie haya reservado el ejemplar. Las películas en DVD se prestan durante 7 días. ## Retrasos Por cada día de retraso en la devolución se suspende el préstamo durante 2 días. No se cobran multas económicas. ## Horario La sala de lectura abre de lunes a sábado, de 08:30 a 21:00. En agosto solo abre por las mañanas, de 09:00 a 14:00. Los domingos permanece cerrada. ## Servicios La biblioteca ofrece wifi gratuito con la red LUMEN-LECTORES. Cada lector puede imprimir hasta 20 páginas al mes sin co"
+        }
+      ]
+    },
+    {
+      "id": "val-05",
+      "question": "¿A qué hora cierra la sala de lectura de la biblioteca entre semana?",
+      "answer": "La sala de lectura de la biblioteca Lumen cierra a las 21:00 horas entre semana.",
+      "reference_answer": "21:00",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.2222222222222222,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "biblioteca_lumen.md",
+          "page": 1,
+          "text": "# Guía de la Biblioteca Municipal Lumen La Biblioteca Lumen es una biblioteca ficticia creada como conjunto de validación. Ningún dato de esta guía es real. ## Carné y préstamo El carné de lector es gratuito y se obtiene presentando un documento de identidad. Cada persona puede llevarse en préstamo hasta 8 libros a la vez. El préstamo de libros dura 21 días y se puede renovar dos veces, siempre que nadie haya reservado el ejemplar. Las películas en DVD se prestan durante 7 días. ## Retrasos Por cada día de retraso en la devolución se suspende el préstamo durante 2 días. No se cobran multas económicas. ## Horario La sala de lectura abre de lunes a sábado, de 08:30 a 21:00. En agosto solo abre por las mañanas, de 09:00 a 14:00. Los domingos permanece cerrada. ## Servicios La biblioteca ofrece wifi gratuito con la red LUMEN-LECTORES. Cada lector puede imprimir hasta 20 páginas al mes sin co"
+        }
+      ]
+    },
+    {
+      "id": "val-06",
+      "question": "¿Qué horario tiene la biblioteca en agosto?",
+      "answer": "La biblioteca permanece cerrada en agosto, solo abriendo por las mañanas, de 09:00 a 14:00.",
+      "reference_answer": "de 09:00 a 14:00",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": 0.5217391304347826,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "biblioteca_lumen.md",
+          "page": 1,
+          "text": "ermanece cerrada. ## Servicios La biblioteca ofrece wifi gratuito con la red LUMEN-LECTORES. Cada lector puede imprimir hasta 20 páginas al mes sin coste; a partir de ahí cada página cuesta 0,10 euros. Las salas de estudio en grupo se reservan con un máximo de 3 días de antelación y para un máximo de 6 personas. ## Contacto El teléfono de información es el 900 000 123. Las sugerencias se envían al buzón sugerencias@lumen.example."
+        }
+      ]
+    },
+    {
+      "id": "val-07",
+      "question": "¿Cómo se llama la red wifi de la biblioteca?",
+      "answer": "LUMEN-LECTORES",
+      "reference_answer": "LUMEN-LECTORES",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": 1.0,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "biblioteca_lumen.md",
+          "page": 1,
+          "text": "ermanece cerrada. ## Servicios La biblioteca ofrece wifi gratuito con la red LUMEN-LECTORES. Cada lector puede imprimir hasta 20 páginas al mes sin coste; a partir de ahí cada página cuesta 0,10 euros. Las salas de estudio en grupo se reservan con un máximo de 3 días de antelación y para un máximo de 6 personas. ## Contacto El teléfono de información es el 900 000 123. Las sugerencias se envían al buzón sugerencias@lumen.example."
+        }
+      ]
+    },
+    {
+      "id": "val-08",
+      "question": "¿Cuánto cuesta cada página impresa cuando se supera el límite gratuito?",
+      "answer": "0,10 euros",
+      "reference_answer": "0,10 euros",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": 1.0,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "biblioteca_lumen.md",
+          "page": 1,
+          "text": "ermanece cerrada. ## Servicios La biblioteca ofrece wifi gratuito con la red LUMEN-LECTORES. Cada lector puede imprimir hasta 20 páginas al mes sin coste; a partir de ahí cada página cuesta 0,10 euros. Las salas de estudio en grupo se reservan con un máximo de 3 días de antelación y para un máximo de 6 personas. ## Contacto El teléfono de información es el 900 000 123. Las sugerencias se envían al buzón sugerencias@lumen.example."
+        }
+      ]
+    },
+    {
+      "id": "val-09",
+      "question": "¿Para cuántas personas como máximo se puede reservar una sala de estudio?",
+      "answer": "Para un máximo de 6 personas.",
+      "reference_answer": "6 personas",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": 0.5,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "biblioteca_lumen.md",
+          "page": 1,
+          "text": "ermanece cerrada. ## Servicios La biblioteca ofrece wifi gratuito con la red LUMEN-LECTORES. Cada lector puede imprimir hasta 20 páginas al mes sin coste; a partir de ahí cada página cuesta 0,10 euros. Las salas de estudio en grupo se reservan con un máximo de 3 días de antelación y para un máximo de 6 personas. ## Contacto El teléfono de información es el 900 000 123. Las sugerencias se envían al buzón sugerencias@lumen.example."
+        }
+      ]
+    },
+    {
+      "id": "val-10",
+      "question": "¿Cuál es el teléfono de información de la biblioteca?",
+      "answer": "El teléfono de información de la biblioteca es el 900 000 123.",
+      "reference_answer": "900 000 123",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.4,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "biblioteca_lumen.md",
+          "page": 1,
+          "text": "ermanece cerrada. ## Servicios La biblioteca ofrece wifi gratuito con la red LUMEN-LECTORES. Cada lector puede imprimir hasta 20 páginas al mes sin coste; a partir de ahí cada página cuesta 0,10 euros. Las salas de estudio en grupo se reservan con un máximo de 3 días de antelación y para un máximo de 6 personas. ## Contacto El teléfono de información es el 900 000 123. Las sugerencias se envían al buzón sugerencias@lumen.example."
+        }
+      ]
+    },
+    {
+      "id": "val-11",
+      "question": "¿Cuánto cuesta la cuota mensual del gimnasio?",
+      "answer": "La cuota mensual básica del gimnasio Vértice es de 34 euros.",
+      "reference_answer": "34 euros",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.3076923076923077,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "gimnasio_vertice.txt",
+          "page": 1,
+          "text": "Normas de uso del Gimnasio Vértice (documento ficticio de validación) El gimnasio abre todos los días del año de 06:00 a 23:00, salvo el 25 de diciembre y el 1 de enero, que permanece cerrado. La cuota mensual básica es de 34 euros y la matrícula de alta cuesta 20 euros. Los menores de 16 años no pueden acceder a la sala de musculación. Las clases dirigidas se reservan desde la aplicación con un máximo de 48 horas de antelación. Si una persona no acude a tres clases reservadas en el mismo mes, no podrá reservar durante una semana. Cada clase tiene un aforo máximo de 25 personas. Es obligatorio usar toalla en todas las máquinas. Las taquillas son de uso diario y se vacían cada noche a las 23:30. La piscina climatizada está a 28 grados y el uso de gorro es obligatorio. Para darse de baja hay que avisar con 15 días de antelación al inicio del mes siguiente."
+        }
+      ]
+    },
+    {
+      "id": "val-12",
+      "question": "¿Qué días está cerrado el gimnasio?",
+      "answer": "El gimnasio está cerrado el 25 de diciembre y el 1 de enero.",
+      "reference_answer": "el 25 de diciembre y el 1 de enero",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": 0.8181818181818181,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "gimnasio_vertice.txt",
+          "page": 1,
+          "text": "Normas de uso del Gimnasio Vértice (documento ficticio de validación) El gimnasio abre todos los días del año de 06:00 a 23:00, salvo el 25 de diciembre y el 1 de enero, que permanece cerrado. La cuota mensual básica es de 34 euros y la matrícula de alta cuesta 20 euros. Los menores de 16 años no pueden acceder a la sala de musculación. Las clases dirigidas se reservan desde la aplicación con un máximo de 48 horas de antelación. Si una persona no acude a tres clases reservadas en el mismo mes, no podrá reservar durante una semana. Cada clase tiene un aforo máximo de 25 personas. Es obligatorio usar toalla en todas las máquinas. Las taquillas son de uso diario y se vacían cada noche a las 23:30. La piscina climatizada está a 28 grados y el uso de gorro es obligatorio. Para darse de baja hay que avisar con 15 días de antelación al inicio del mes siguiente."
+        }
+      ]
+    },
+    {
+      "id": "val-13",
+      "question": "¿Con cuánta antelación se pueden reservar las clases dirigidas?",
+      "answer": "Se pueden reservar las clases dirigidas con un máximo de 48 horas de antelación.",
+      "reference_answer": "48 horas",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.25,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "gimnasio_vertice.txt",
+          "page": 1,
+          "text": "Normas de uso del Gimnasio Vértice (documento ficticio de validación) El gimnasio abre todos los días del año de 06:00 a 23:00, salvo el 25 de diciembre y el 1 de enero, que permanece cerrado. La cuota mensual básica es de 34 euros y la matrícula de alta cuesta 20 euros. Los menores de 16 años no pueden acceder a la sala de musculación. Las clases dirigidas se reservan desde la aplicación con un máximo de 48 horas de antelación. Si una persona no acude a tres clases reservadas en el mismo mes, no podrá reservar durante una semana. Cada clase tiene un aforo máximo de 25 personas. Es obligatorio usar toalla en todas las máquinas. Las taquillas son de uso diario y se vacían cada noche a las 23:30. La piscina climatizada está a 28 grados y el uso de gorro es obligatorio. Para darse de baja hay que avisar con 15 días de antelación al inicio del mes siguiente."
+        }
+      ]
+    },
+    {
+      "id": "val-14",
+      "question": "¿Cuál es el aforo de cada clase del gimnasio?",
+      "answer": "El aforo máximo de cada clase es de 25 personas.",
+      "reference_answer": "25 personas",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.33333333333333337,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "gimnasio_vertice.txt",
+          "page": 1,
+          "text": "Normas de uso del Gimnasio Vértice (documento ficticio de validación) El gimnasio abre todos los días del año de 06:00 a 23:00, salvo el 25 de diciembre y el 1 de enero, que permanece cerrado. La cuota mensual básica es de 34 euros y la matrícula de alta cuesta 20 euros. Los menores de 16 años no pueden acceder a la sala de musculación. Las clases dirigidas se reservan desde la aplicación con un máximo de 48 horas de antelación. Si una persona no acude a tres clases reservadas en el mismo mes, no podrá reservar durante una semana. Cada clase tiene un aforo máximo de 25 personas. Es obligatorio usar toalla en todas las máquinas. Las taquillas son de uso diario y se vacían cada noche a las 23:30. La piscina climatizada está a 28 grados y el uso de gorro es obligatorio. Para darse de baja hay que avisar con 15 días de antelación al inicio del mes siguiente."
+        }
+      ]
+    },
+    {
+      "id": "val-15",
+      "question": "¿A qué temperatura está la piscina?",
+      "answer": "La piscina está a 28 grados.",
+      "reference_answer": "28 grados",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": 0.5,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "gimnasio_vertice.txt",
+          "page": 1,
+          "text": "Normas de uso del Gimnasio Vértice (documento ficticio de validación) El gimnasio abre todos los días del año de 06:00 a 23:00, salvo el 25 de diciembre y el 1 de enero, que permanece cerrado. La cuota mensual básica es de 34 euros y la matrícula de alta cuesta 20 euros. Los menores de 16 años no pueden acceder a la sala de musculación. Las clases dirigidas se reservan desde la aplicación con un máximo de 48 horas de antelación. Si una persona no acude a tres clases reservadas en el mismo mes, no podrá reservar durante una semana. Cada clase tiene un aforo máximo de 25 personas. Es obligatorio usar toalla en todas las máquinas. Las taquillas son de uso diario y se vacían cada noche a las 23:30. La piscina climatizada está a 28 grados y el uso de gorro es obligatorio. Para darse de baja hay que avisar con 15 días de antelación al inicio del mes siguiente."
+        }
+      ]
+    },
+    {
+      "id": "val-16",
+      "question": "¿Con cuántos días de antelación hay que avisar para darse de baja del gimnasio?",
+      "answer": "Hay que avisar con 15 días de antelación al inicio del mes siguiente para darse de baja del gimnasio.",
+      "reference_answer": "15 días",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.1904761904761905,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "gimnasio_vertice.txt",
+          "page": 1,
+          "text": "so de gorro es obligatorio. Para darse de baja hay que avisar con 15 días de antelación al inicio del mes siguiente."
+        }
+      ]
+    },
+    {
+      "id": "val-17",
+      "question": "¿Desde qué edad se puede usar la sala de musculación?",
+      "answer": "Los menores de 16 años no pueden acceder a la sala de musculación.",
+      "reference_answer": "16 años",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.2666666666666667,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "gimnasio_vertice.txt",
+          "page": 1,
+          "text": "Normas de uso del Gimnasio Vértice (documento ficticio de validación) El gimnasio abre todos los días del año de 06:00 a 23:00, salvo el 25 de diciembre y el 1 de enero, que permanece cerrado. La cuota mensual básica es de 34 euros y la matrícula de alta cuesta 20 euros. Los menores de 16 años no pueden acceder a la sala de musculación. Las clases dirigidas se reservan desde la aplicación con un máximo de 48 horas de antelación. Si una persona no acude a tres clases reservadas en el mismo mes, no podrá reservar durante una semana. Cada clase tiene un aforo máximo de 25 personas. Es obligatorio usar toalla en todas las máquinas. Las taquillas son de uso diario y se vacían cada noche a las 23:30. La piscina climatizada está a 28 grados y el uso de gorro es obligatorio. Para darse de baja hay que avisar con 15 días de antelación al inicio del mes siguiente."
+        }
+      ]
+    },
+    {
+      "id": "val-18",
+      "question": "¿Cuánto cuesta la matrícula del gimnasio?",
+      "answer": "La matrícula de alta cuesta 20 euros.",
+      "reference_answer": "20 euros",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.4444444444444445,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "gimnasio_vertice.txt",
+          "page": 1,
+          "text": "Normas de uso del Gimnasio Vértice (documento ficticio de validación) El gimnasio abre todos los días del año de 06:00 a 23:00, salvo el 25 de diciembre y el 1 de enero, que permanece cerrado. La cuota mensual básica es de 34 euros y la matrícula de alta cuesta 20 euros. Los menores de 16 años no pueden acceder a la sala de musculación. Las clases dirigidas se reservan desde la aplicación con un máximo de 48 horas de antelación. Si una persona no acude a tres clases reservadas en el mismo mes, no podrá reservar durante una semana. Cada clase tiene un aforo máximo de 25 personas. Es obligatorio usar toalla en todas las máquinas. Las taquillas son de uso diario y se vacían cada noche a las 23:30. La piscina climatizada está a 28 grados y el uso de gorro es obligatorio. Para darse de baja hay que avisar con 15 días de antelación al inicio del mes siguiente."
+        }
+      ]
+    },
+    {
+      "id": "val-19",
+      "question": "¿Cuánto cuesta la cuota anual del gimnasio?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-20",
+      "question": "¿La biblioteca presta libros electrónicos?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-21",
+      "question": "¿Cuál es la dirección postal de la biblioteca?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-22",
+      "question": "¿El gimnasio tiene parking para clientes?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-23",
+      "question": "¿Quién es el director de la biblioteca?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-24",
+      "question": "¿Cuántas calorías se queman en una clase de spinning?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-25",
+      "question": "¿Qué multa económica hay que pagar en Orbe por superar el límite de la API?",
+      "answer": "Cuando se supera el límite de solicitudes de la API en Orbe, la API devuelve HTTP 429 y una cabecera `Retry-After: 30`. No se especifica una multa económica adicional por superar este límite.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 1,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "manual_demo.md",
+          "page": 1,
+          "text": "I usa la ruta base `/v1`. La autenticación se realiza con tokens Bearer, que caducan a los 60 minutos. El límite es de 120 solicitudes por minuto. Cuando se supera, la API devuelve HTTP 429 y una cabecera `Retry-After: 30`. Cada lote admite hasta 500 registros. Los identificadores de registro empiezan por `ORB-`. ## Procesamiento Los estados posibles de un registro son pendiente, procesando, completado y fallido. El servicio realiza hasta 3 reintentos y espera 10 segundos entre ellos. ## Horario y soporte La zona horaria del servicio es `Europe/Madrid`. El equipo de soporte atiende de lunes a viernes, de 09:00 a 17:00, hora de Madrid. El correo de soporte es `ayuda@orbe.example`. ## Seguridad y copias Los datos almacenados se cifran con AES-256. Las conexiones usan TLS 1.2. Se hace una copia de seguridad diaria a las 02:00 y cada copia se conserva durante 14 días. Una solicitud de elimin"
+        }
+      ]
+    }
+  ]
+}

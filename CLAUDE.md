@@ -6,7 +6,8 @@ Asistente RAG local que responde sobre documentos con citas y se abstiene si no 
 
 - Lee `README.md` (resultados medidos y limitaciones) y `archivo.md` (bitácora técnica) antes de cambiar nada.
 - Idioma: español para documentación y mensajes de commit.
-- Corpus de evaluación: demo sintética sobre Orbe en `evals/` (35 casos: 29 respondibles, 6 sin respuesta).
+- Corpus de desarrollo: Orbe (`evals/dataset.jsonl`, 35 casos). Validación: `evals/holdout.jsonl` + `evals/holdout/` (25 casos, 3 documentos indexados). No ajustes nada mirando la validación.
+- Estado v1.0 y experimentos: primera sección de `archivo.md`.
 
 ## Comandos
 
@@ -14,7 +15,9 @@ Asistente RAG local que responde sobre documentos con citas y se abstiene si no 
 docker compose up -d --build                      # arrancar todo
 docker compose exec ollama ollama pull qwen2.5:3b # primera vez
 docker compose exec -T api python -m app.evaluation.runner --no-judge   # evaluación de 35 casos (varios minutos)
-docker compose run --rm --no-deps --volume "${PWD}\tests:/workspace/tests:ro" api python -m unittest discover -s /workspace/tests -v
+docker compose exec -T api python -m app.evaluation.runner --no-judge --dataset evals/holdout.jsonl   # validación (indexar antes los 3 documentos de evals/)
+pip install -r requirements-dev.txt; ruff check app tests; pytest --cov   # 105 pruebas offline
+pytest -m e2e                                                             # contra la pila real
 ```
 
 - Dashboard `http://localhost:8001/`, chat `http://localhost:8001/chat.html`, API `http://localhost:8000/docs`.
@@ -38,4 +41,4 @@ docker compose run --rm --no-deps --volume "${PWD}\tests:/workspace/tests:ro" ap
 
 ## Pendiente
 
-Reducir las falsas abstenciones restantes (`top_k`, prompt, tamaño de fragmento, de uno en uno), pruebas de integración, GitHub Actions, autenticación si se expone fuera de localhost, licencia.
+Sinónimos/embeddings más fuertes (`orbe-09`), corpus público real, juez de fidelidad independiente, licencia.
