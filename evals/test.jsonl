@@ -1,0 +1,30 @@
+{"id":"test-01","question":"¿A partir de qué hora puedo entrar en la habitación del hotel?","reference_answer":"a partir de las 15:00","should_abstain":false,"evidence_terms":["15:00"]}
+{"id":"test-02","question":"¿Cuánto cuesta salir tarde de la habitación?","reference_answer":"25 euros","should_abstain":false,"evidence_terms":["25 euros"]}
+{"id":"test-03","question":"¿Cuál es el precio del desayuno en el hotel?","reference_answer":"14 euros por persona","should_abstain":false,"evidence_terms":["14 euros"]}
+{"id":"test-04","question":"¿Pagan desayuno los niños de 2 años?","reference_answer":"No, los menores de 4 años desayunan gratis","should_abstain":false,"evidence_terms":["menores de 4 años"]}
+{"id":"test-05","question":"¿Cuánto cuesta una noche en habitación doble en agosto?","reference_answer":"140 euros","should_abstain":false,"evidence_terms":["140 euros"]}
+{"id":"test-06","question":"¿Cuánto cuesta una noche en habitación doble en noviembre?","reference_answer":"95 euros","should_abstain":false,"evidence_terms":["95 euros"]}
+{"id":"test-07","question":"¿Cuántas plazas tiene el aparcamiento del hotel?","reference_answer":"40 plazas","should_abstain":false,"evidence_terms":["40 plazas"]}
+{"id":"test-08","question":"¿Puedo llevar a mi perro al hotel y cuánto cuesta?","reference_answer":"Sí, perros de hasta 10 kilos, 12 euros por noche","should_abstain":false,"evidence_terms":["10 kilos","12 euros"]}
+{"id":"test-09","question":"¿Hasta cuándo puedo cancelar la reserva del hotel sin pagar?","reference_answer":"hasta 48 horas antes de la llegada","should_abstain":false,"evidence_terms":["48 horas"]}
+{"id":"test-10","question":"¿Cuándo empieza la temporada alta del hotel?","reference_answer":"15 de junio","should_abstain":false,"evidence_terms":["15 de junio"]}
+{"id":"test-11","question":"¿Cuánto cuesta el aparcamiento del hotel por día?","reference_answer":"18 euros","should_abstain":false,"evidence_terms":["18 euros"]}
+{"id":"test-12","question":"¿Cuántos reintentos hace el servicio Orbe?","reference_answer":"3 reintentos","should_abstain":false,"evidence_terms":["3 reintentos"]}
+{"id":"test-13","question":"¿Cuántas páginas gratis se pueden imprimir al mes en la biblioteca?","reference_answer":"20 páginas","should_abstain":false,"evidence_terms":["20 páginas"]}
+{"id":"test-14","question":"¿A cuántos grados está el agua de la piscina del gimnasio?","reference_answer":"28 grados","should_abstain":false,"evidence_terms":["28 grados"]}
+{"id":"test-15","question":"¿Cuánto cuesta el abono mensual del Bus Ría?","reference_answer":"32 euros","should_abstain":false,"evidence_terms":["32 euros"]}
+{"id":"test-16","question":"¿Cuál es el horario de visitas a los animales hospitalizados?","reference_answer":"de 17:00 a 18:00","should_abstain":false,"evidence_terms":["17:00 a 18:00"]}
+{"id":"test-17","question":"¿Cuánto cuesta la habitación individual del hotel?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"test-18","question":"¿Cuánto cuesta la cena en el hotel?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"test-19","question":"¿Se admiten gatos en el hotel?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"test-20","question":"¿El hotel tiene piscina?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"test-21","question":"¿Cuánto cuesta el aparcamiento descubierto del hotel?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"test-22","question":"¿Cuál es el precio del abono trimestral del autobús?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"test-23","question":"¿Cuánto cuesta la cuota trimestral del gimnasio Vértice?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"test-24","question":"¿Cuánto cuesta la vacuna de la rabia para gatos en la clínica?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"test-25","question":"¿Cuál es la tarifa de una consulta veterinaria a domicilio?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"test-26","question":"¿Cuántos días dura el préstamo de revistas en la biblioteca?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"test-27","question":"¿Cuánto cuesta el billete de la línea nocturna N1?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"test-28","question":"¿Cuánto tarda en caducar un token de refresco en Orbe?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"test-29","question":"¿Cuál es el teléfono del hotel?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"test-30","question":"¿Qué horario tiene el gimnasio el 24 de diciembre?","reference_answer":"de 06:00 a 23:00","should_abstain":false,"evidence_terms":["06:00 a 23:00"]}
