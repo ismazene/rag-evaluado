@@ -23,3 +23,38 @@
 {"id":"val-23","question":"¿Quién es el director de la biblioteca?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
 {"id":"val-24","question":"¿Cuántas calorías se queman en una clase de spinning?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
 {"id":"val-25","question":"¿Qué multa económica hay que pagar en Orbe por superar el límite de la API?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"val-26","question":"¿Cuánto cuesta una consulta general en la clínica veterinaria?","reference_answer":"35 euros","should_abstain":false,"evidence_terms":["35 euros"]}
+{"id":"val-27","question":"¿Cuánto dura aproximadamente una consulta veterinaria?","reference_answer":"20 minutos","should_abstain":false,"evidence_terms":["20 minutos"]}
+{"id":"val-28","question":"¿Cuál es el recargo por una urgencia fuera del horario de consulta?","reference_answer":"40 euros","should_abstain":false,"evidence_terms":["40 euros"]}
+{"id":"val-29","question":"¿Qué horario tiene la clínica los sábados?","reference_answer":"de 10:00 a 13:00","should_abstain":false,"evidence_terms":["10:00 a 13:00"]}
+{"id":"val-30","question":"¿Cada cuánto hay que renovar la vacuna antirrábica?","reference_answer":"cada año","should_abstain":false,"evidence_terms":["cada año"]}
+{"id":"val-31","question":"¿Cuánto cuesta ponerle el microchip a un perro?","reference_answer":"30 euros","should_abstain":false,"evidence_terms":["30 euros"]}
+{"id":"val-32","question":"¿Cuál es el precio diario de la hospitalización?","reference_answer":"45 euros","should_abstain":false,"evidence_terms":["45 euros"]}
+{"id":"val-33","question":"¿Cuántas personas pueden visitar a un animal hospitalizado?","reference_answer":"dos personas","should_abstain":false,"evidence_terms":["dos personas"]}
+{"id":"val-34","question":"¿Qué formas de pago acepta la clínica veterinaria?","reference_answer":"efectivo, tarjeta y Bizum","should_abstain":false,"evidence_terms":["efectivo","tarjeta","Bizum"]}
+{"id":"val-35","question":"¿Qué pasa si no cancelo una cita veterinaria con 24 horas de antelación?","reference_answer":"se cobra el 50 % de la consulta","should_abstain":false,"evidence_terms":["50 %"]}
+{"id":"val-36","question":"¿Cuánto cuesta el billete sencillo del autobús?","reference_answer":"1,50 euros","should_abstain":false,"evidence_terms":["1,50 euros"]}
+{"id":"val-37","question":"¿Cuál es el precio del bono de 10 viajes?","reference_answer":"9 euros","should_abstain":false,"evidence_terms":["9 euros"]}
+{"id":"val-38","question":"¿Cuánto cuesta el abono joven del bus?","reference_answer":"18 euros","should_abstain":false,"evidence_terms":["18 euros"]}
+{"id":"val-39","question":"¿Hasta qué edad se puede usar el abono joven?","reference_answer":"hasta 25 años","should_abstain":false,"evidence_terms":["25 años"]}
+{"id":"val-40","question":"¿Durante cuánto tiempo son gratuitos los transbordos?","reference_answer":"45 minutos","should_abstain":false,"evidence_terms":["45 minutos"]}
+{"id":"val-41","question":"¿Qué días funciona la línea nocturna N1?","reference_answer":"viernes y sábados","should_abstain":false,"evidence_terms":["viernes y sábados"]}
+{"id":"val-42","question":"¿Con qué frecuencia pasa el autobús nocturno?","reference_answer":"cada 40 minutos","should_abstain":false,"evidence_terms":["40 minutos"]}
+{"id":"val-43","question":"¿Puedo subir al bus con una bicicleta normal que no es plegable?","reference_answer":"No, las bicicletas no plegables no pueden subir","should_abstain":false,"evidence_terms":["no plegables no pueden subir"]}
+{"id":"val-44","question":"¿Cuántos días se guardan los objetos perdidos en el autobús?","reference_answer":"30 días","should_abstain":false,"evidence_terms":["30 días"]}
+{"id":"val-45","question":"¿A partir de qué edad pagan billete los niños en el autobús?","reference_answer":"6 años","should_abstain":false,"evidence_terms":["6 años"]}
+{"id":"val-46","question":"¿Se pueden llevar perros al gimnasio Vértice?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"val-47","question":"¿Cuánto cuesta el abono anual del autobús?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"val-48","question":"¿Cuánto cuesta la vacuna antirrábica?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"val-49","question":"¿La clínica veterinaria atiende a domicilio?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"val-50","question":"¿Hay línea nocturna los domingos?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"val-51","question":"¿Cuántos veterinarios trabajan en la clínica Alba?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"val-52","question":"¿Cuál es el teléfono de la clínica veterinaria?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"val-53","question":"¿Se puede pagar el bus con tarjeta bancaria?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"val-54","question":"¿Cuántos libros electrónicos tiene la biblioteca Lumen?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"val-55","question":"¿Qué precio tiene la entrada de un día al gimnasio Vértice?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"val-56","question":"¿Cuánto cuesta imprimir una página en la biblioteca si aún no he llegado al límite gratuito?","reference_answer":"Sin coste","should_abstain":false,"evidence_terms":["sin coste"]}
+{"id":"val-57","question":"¿Cuántos días se pueden tener prestadas las películas en DVD?","reference_answer":"7 días","should_abstain":false,"evidence_terms":["7 días"]}
+{"id":"val-58","question":"¿Cuántas plazas tiene el aparcamiento de la clínica veterinaria?","reference_answer":"","should_abstain":true,"evidence_terms":[]}
+{"id":"val-59","question":"¿Cuánto tiempo dura la validez del abono mensual del bus?","reference_answer":"30 días desde la primera validación","should_abstain":false,"evidence_terms":["30 días"]}
+{"id":"val-60","question":"¿Hasta qué hora abre la sala de lectura los sábados?","reference_answer":"hasta las 21:00","should_abstain":false,"evidence_terms":["21:00"]}

@@ -1,93 +1,239 @@
 {
-  "total_cases": 35,
-  "accuracy_rate": 0.5714,
-  "accuracy_rate_recall": 0.9429,
-  "answerable_mean_reference_recall": 0.9569,
-  "answerable_mean_token_f1": 0.4956,
+  "total_cases": 30,
+  "accuracy_rate": 0.5667,
+  "accuracy_rate_recall": 0.7333,
+  "answerable_mean_reference_recall": 0.5686,
+  "answerable_mean_token_f1": 0.3026,
   "citation_coverage": 1.0,
-  "citation_evidence_anchor_rate": 0.9655,
+  "citation_evidence_anchor_rate": 0.5882,
   "faithfulness_judge_rate": null,
   "faithfulness_judged_count": 0,
   "unsupported_answer_rate_on_unanswerable": 0.0,
   "correct_abstention_rate": 1.0,
-  "false_abstention_rate_on_answerable": 0.0345,
+  "false_abstention_rate_on_answerable": 0.4118,
   "correctness_rule": "An answerable response is correct when token F1 >= 0.45; an unanswerable response is correct when it abstains.",
   "correctness_rule_recall": "accuracy_rate_recall: an answerable response is correct when it contains every content word of the reference and is at most 300 characters; an unanswerable one when it abstains.",
   "faithfulness_note": "The local Ollama model judges its own answers, so this score is a useful signal, not an independent ground truth.",
-  "generated_at": "2026-12-14T16:07:40.526665+00:00",
+  "generated_at": "2026-12-14T19:07:32.855761+00:00",
   "model": "qwen2.5:3b",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "retrieval": {
+    "top_k": 5,
+    "max_distance": 0.75,
+    "min_lexical_score": 0.6
+  },
   "results": [
     {
-      "id": "orbe-01",
-      "question": "¿Cuánto dura la prueba gratuita?",
-      "answer": "La prueba gratuita dura 14 días.",
-      "reference_answer": "14 días",
+      "id": "test-01",
+      "question": "¿A partir de qué hora puedo entrar en la habitación del hotel?",
+      "answer": "La entrada a las habitaciones es a partir de las 15:00.",
+      "reference_answer": "a partir de las 15:00",
       "should_abstain": false,
       "abstained": false,
       "correct": true,
       "correct_recall": true,
-      "answer_token_f1": 0.5,
+      "answer_token_f1": 0.6666666666666666,
       "reference_recall": 1.0,
       "citation_count": 1,
       "evidence_terms_covered": true,
       "faithfulness_judge": null,
       "citations": [
         {
-          "source": "manual_demo.md",
+          "source": "hotel_mirador.md",
           "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Prueba y cuentas\nLa prueba gratuita dura 14 días. Durante la prueba se pueden registrar hasta 5 miembros y almacenar 1 GB de documentos."
+          "text": "Hotel Mirador: información para huéspedes > Llegada y salida\nLa entrada a las habitaciones es a partir de las 15:00 y la salida debe hacerse antes de las 12:00. La salida tardía hasta las 16:00 cuesta 25 euros y depende de la disponibilidad."
         }
       ]
     },
     {
-      "id": "orbe-02",
-      "question": "¿Cuántos miembros admite la prueba?",
-      "answer": "La prueba gratuita admite hasta 5 miembros.",
-      "reference_answer": "5 miembros",
+      "id": "test-02",
+      "question": "¿Cuánto cuesta salir tarde de la habitación?",
+      "answer": "La salida tardía hasta las 16:00 cuesta 25 euros y depende de la disponibilidad.",
+      "reference_answer": "25 euros",
       "should_abstain": false,
       "abstained": false,
       "correct": false,
       "correct_recall": true,
-      "answer_token_f1": 0.4444444444444445,
+      "answer_token_f1": 0.23529411764705882,
       "reference_recall": 1.0,
       "citation_count": 1,
       "evidence_terms_covered": true,
       "faithfulness_judge": null,
       "citations": [
         {
-          "source": "manual_demo.md",
+          "source": "hotel_mirador.md",
           "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Prueba y cuentas\nLa prueba gratuita dura 14 días. Durante la prueba se pueden registrar hasta 5 miembros y almacenar 1 GB de documentos."
+          "text": "Hotel Mirador: información para huéspedes > Llegada y salida\nLa entrada a las habitaciones es a partir de las 15:00 y la salida debe hacerse antes de las 12:00. La salida tardía hasta las 16:00 cuesta 25 euros y depende de la disponibilidad."
         }
       ]
     },
     {
-      "id": "orbe-03",
-      "question": "¿Cuánto espacio incluye la prueba?",
-      "answer": "La prueba gratuita incluye la posibilidad de registrar hasta 5 miembros y almacenar 1 GB de documentos.",
-      "reference_answer": "1 GB",
+      "id": "test-03",
+      "question": "¿Cuál es el precio del desayuno en el hotel?",
+      "answer": "El desayuno buffet en el Hotel Mirador se sirve de 07:30 a 10:30 en el comedor de la planta baja y cuesta 14 euros por persona.",
+      "reference_answer": "14 euros por persona",
       "should_abstain": false,
       "abstained": false,
       "correct": false,
       "correct_recall": true,
-      "answer_token_f1": 0.21052631578947367,
+      "answer_token_f1": 0.25,
       "reference_recall": 1.0,
       "citation_count": 1,
       "evidence_terms_covered": true,
       "faithfulness_judge": null,
       "citations": [
         {
-          "source": "manual_demo.md",
+          "source": "hotel_mirador.md",
           "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Prueba y cuentas\nLa prueba gratuita dura 14 días. Durante la prueba se pueden registrar hasta 5 miembros y almacenar 1 GB de documentos."
+          "text": "Hotel Mirador: información para huéspedes > Desayuno\nEl desayuno buffet se sirve de 07:30 a 10:30 en el comedor de la planta baja y cuesta 14 euros por persona. Los niños menores de 4 años desayunan gratis."
         }
       ]
     },
     {
-      "id": "orbe-04",
-      "question": "¿Qué formatos de archivo acepta Orbe?",
-      "answer": "El servicio de Orbe acepta archivos CSV y JSON de hasta 25 MB por archivo.",
-      "reference_answer": "CSV y JSON",
+      "id": "test-04",
+      "question": "¿Pagan desayuno los niños de 2 años?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "No, los menores de 4 años desayunan gratis",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.26666666666666666,
+      "reference_recall": 0.16666666666666666,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "test-05",
+      "question": "¿Cuánto cuesta una noche en habitación doble en agosto?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "140 euros",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.0,
+      "reference_recall": 0.0,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "test-06",
+      "question": "¿Cuánto cuesta una noche en habitación doble en noviembre?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "95 euros",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.0,
+      "reference_recall": 0.0,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "test-07",
+      "question": "¿Cuántas plazas tiene el aparcamiento del hotel?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "40 plazas",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.0,
+      "reference_recall": 0.0,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "test-08",
+      "question": "¿Puedo llevar a mi perro al hotel y cuánto cuesta?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "Sí, perros de hasta 10 kilos, 12 euros por noche",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.0,
+      "reference_recall": 0.0,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "test-09",
+      "question": "¿Hasta cuándo puedo cancelar la reserva del hotel sin pagar?",
+      "answer": "Puedes cancelar la reserva del hotel sin pagar sin coste hasta 48 horas antes de la llegada.",
+      "reference_answer": "hasta 48 horas antes de la llegada",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": 0.5833333333333334,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "hotel_mirador.md",
+          "page": 1,
+          "text": "Hotel Mirador: información para huéspedes > Cancelación\nLa cancelación es gratuita hasta 48 horas antes de la llegada. Después se cobra la primera noche."
+        }
+      ]
+    },
+    {
+      "id": "test-10",
+      "question": "¿Cuándo empieza la temporada alta del hotel?",
+      "answer": "La temporada alta del Hotel Mirador va del 15 de junio al 15 de septiembre.",
+      "reference_answer": "15 de junio",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.33333333333333337,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "hotel_mirador.md",
+          "page": 1,
+          "text": "Hotel Mirador: información para huéspedes > Habitaciones\nLa habitación doble estándar cuesta 95 euros por noche en temporada baja y 140 euros en temporada alta. La temporada alta va del 15 de junio al 15 de septiembre. Todas las habitaciones tienen aire acondicionado y caja fuerte."
+        }
+      ]
+    },
+    {
+      "id": "test-11",
+      "question": "¿Cuánto cuesta el aparcamiento del hotel por día?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "18 euros",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.0,
+      "reference_recall": 0.0,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "test-12",
+      "question": "¿Cuántos reintentos hace el servicio Orbe?",
+      "answer": "El servicio Orbe realiza hasta 3 reintentos para cada operación.",
+      "reference_answer": "3 reintentos",
       "should_abstain": false,
       "abstained": false,
       "correct": false,
@@ -101,59 +247,81 @@
         {
           "source": "manual_demo.md",
           "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Documentos y registros\nEl servicio acepta archivos CSV y JSON de hasta 25 MB por archivo. Cada registro incluye un cliente, una fecha y un código. Los registros se conservan durante 180 días. La búsqueda no distingue entre mayúsculas y minúsculas y admite hasta 10 palabras clave. Los resultados se pueden exportar en formato CSV o PDF."
+          "text": "Manual de demostración del sistema Orbe > Procesamiento\nLos estados posibles de un registro son pendiente, procesando, completado y fallido. El servicio realiza hasta 3 reintentos y espera 10 segundos entre ellos."
         }
       ]
     },
     {
-      "id": "orbe-05",
-      "question": "¿Cuál es el tamaño máximo de archivo?",
-      "answer": "El tamaño máximo de archivo que el servicio acepta es de hasta 25 MB por archivo.",
-      "reference_answer": "25 MB",
+      "id": "test-13",
+      "question": "¿Cuántas páginas gratis se pueden imprimir al mes en la biblioteca?",
+      "answer": "20",
+      "reference_answer": "20 páginas",
       "should_abstain": false,
       "abstained": false,
-      "correct": false,
-      "correct_recall": true,
-      "answer_token_f1": 0.2222222222222222,
-      "reference_recall": 1.0,
+      "correct": true,
+      "correct_recall": false,
+      "answer_token_f1": 0.6666666666666666,
+      "reference_recall": 0.5,
       "citation_count": 1,
       "evidence_terms_covered": true,
       "faithfulness_judge": null,
       "citations": [
         {
-          "source": "manual_demo.md",
+          "source": "biblioteca_lumen.md",
           "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Documentos y registros\nEl servicio acepta archivos CSV y JSON de hasta 25 MB por archivo. Cada registro incluye un cliente, una fecha y un código. Los registros se conservan durante 180 días. La búsqueda no distingue entre mayúsculas y minúsculas y admite hasta 10 palabras clave. Los resultados se pueden exportar en formato CSV o PDF."
+          "text": "Guía de la Biblioteca Municipal Lumen > Servicios\nLa biblioteca ofrece wifi gratuito con la red LUMEN-LECTORES. Cada lector puede imprimir hasta 20 páginas al mes sin coste; a partir de ahí cada página cuesta 0,10 euros. Las salas de estudio en grupo se reservan con un máximo de 3 días de antelación y para un máximo de 6 personas."
         }
       ]
     },
     {
-      "id": "orbe-06",
-      "question": "¿Qué datos incluye cada registro?",
-      "answer": "Cada registro incluye un cliente, una fecha y un código.",
-      "reference_answer": "Cliente, fecha y código",
+      "id": "test-14",
+      "question": "¿A cuántos grados está el agua de la piscina del gimnasio?",
+      "answer": "28 grados",
+      "reference_answer": "28 grados",
       "should_abstain": false,
       "abstained": false,
       "correct": true,
       "correct_recall": true,
-      "answer_token_f1": 0.5714285714285715,
+      "answer_token_f1": 1.0,
       "reference_recall": 1.0,
       "citation_count": 1,
       "evidence_terms_covered": true,
       "faithfulness_judge": null,
       "citations": [
         {
-          "source": "manual_demo.md",
+          "source": "gimnasio_vertice.txt",
           "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Documentos y registros\nEl servicio acepta archivos CSV y JSON de hasta 25 MB por archivo. Cada registro incluye un cliente, una fecha y un código. Los registros se conservan durante 180 días. La búsqueda no distingue entre mayúsculas y minúsculas y admite hasta 10 palabras clave. Los resultados se pueden exportar en formato CSV o PDF."
+          "text": "Normas de uso del Gimnasio Vértice (documento ficticio de validación) El gimnasio abre todos los días del año de 06:00 a 23:00, salvo el 25 de diciembre y el 1 de enero, que permanece cerrado. La cuota mensual básica es de 34 euros y la matrícula de alta cuesta 20 euros. Los menores de 16 años no pueden acceder a la sala de musculación. Las clases dirigidas se reservan desde la aplicación con un máximo de 48 horas de antelación. Si una persona no acude a tres clases reservadas en el mismo mes, no podrá reservar durante una semana. Cada clase tiene un aforo máximo de 25 personas. Es obligatorio usar toalla en todas las máquinas. Las taquillas son de uso diario y se vacían cada noche a las 23:30. La piscina climatizada está a 28 grados y el uso de gorro es obligatorio. Para darse de baja hay que avisar con 15 días de antelación al inicio del mes siguiente."
         }
       ]
     },
     {
-      "id": "orbe-07",
-      "question": "¿Durante cuánto tiempo se conservan los registros?",
-      "answer": "Los registros se conservan durante 180 días.",
-      "reference_answer": "180 días",
+      "id": "test-15",
+      "question": "¿Cuánto cuesta el abono mensual del Bus Ría?",
+      "answer": "El abono mensual del Bus Ría cuesta 32 euros.",
+      "reference_answer": "32 euros",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.3636363636363636,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "tarifas_bus_ria.md",
+          "page": 1,
+          "text": "Tarifas y normas del Bus Ría > Tarifas\n| Título | Precio | Validez | | --- | --- | --- | | Billete sencillo | 1,50 euros | Un viaje | | Bono 10 viajes | 9 euros | Sin caducidad | | Abono mensual | 32 euros | 30 días desde la primera validación | | Abono joven (hasta 25 años) | 18 euros | 30 días desde la primera validación | Los menores de 6 años viajan gratis acompañados de un adulto. Los transbordos entre líneas son gratuitos durante 45 minutos desde la primera validación."
+        }
+      ]
+    },
+    {
+      "id": "test-16",
+      "question": "¿Cuál es el horario de visitas a los animales hospitalizados?",
+      "answer": "Las visitas a animales hospitalizados se permiten de 17:00 a 18:00, con un máximo de dos personas por animal.",
+      "reference_answer": "de 17:00 a 18:00",
       "should_abstain": false,
       "abstained": false,
       "correct": false,
@@ -165,39 +333,225 @@
       "faithfulness_judge": null,
       "citations": [
         {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Documentos y registros\nEl servicio acepta archivos CSV y JSON de hasta 25 MB por archivo. Cada registro incluye un cliente, una fecha y un código. Los registros se conservan durante 180 días. La búsqueda no distingue entre mayúsculas y minúsculas y admite hasta 10 palabras clave. Los resultados se pueden exportar en formato CSV o PDF."
+          "source": "clinica_veterinaria.pdf",
+          "page": 2,
+          "text": "Vacunas y microchip La vacuna antirrábica es obligatoria para perros y se renueva cada año. La implantación del microchip cuesta 30 euros e incluye el registro en la base de datos autonómica. Hospitalización Cada día de hospitalización cuesta 45 euros. Las visitas a animales hospitalizados se permiten de 17:00 a 18:00, con un máximo de dos personas por animal. Pagos y cancelaciones Se acepta pago en efectivo, con tarjeta y mediante Bizum. Las citas deben cancelarse con al menos 24 horas de antelación; si no, se cobra el 50 % de la consulta."
         }
       ]
     },
     {
-      "id": "orbe-08",
-      "question": "¿La búsqueda distingue mayúsculas de minúsculas?",
-      "answer": "La búsqueda no distingue entre mayúsculas y minúsculas.",
-      "reference_answer": "No, no distingue entre mayúsculas y minúsculas",
-      "should_abstain": false,
-      "abstained": false,
+      "id": "test-17",
+      "question": "¿Cuánto cuesta la habitación individual del hotel?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
       "correct": true,
       "correct_recall": true,
-      "answer_token_f1": 0.7999999999999999,
-      "reference_recall": 1.0,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
       "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Documentos y registros\nEl servicio acepta archivos CSV y JSON de hasta 25 MB por archivo. Cada registro incluye un cliente, una fecha y un código. Los registros se conservan durante 180 días. La búsqueda no distingue entre mayúsculas y minúsculas y admite hasta 10 palabras clave. Los resultados se pueden exportar en formato CSV o PDF."
-        }
-      ]
+      "citations": []
     },
     {
-      "id": "orbe-09",
-      "question": "¿Cuántas palabras clave permite como máximo la búsqueda?",
+      "id": "test-18",
+      "question": "¿Cuánto cuesta la cena en el hotel?",
       "answer": "No lo sé con los documentos disponibles.",
-      "reference_answer": "10 palabras clave",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "test-19",
+      "question": "¿Se admiten gatos en el hotel?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "test-20",
+      "question": "¿El hotel tiene piscina?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "test-21",
+      "question": "¿Cuánto cuesta el aparcamiento descubierto del hotel?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "test-22",
+      "question": "¿Cuál es el precio del abono trimestral del autobús?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "test-23",
+      "question": "¿Cuánto cuesta la cuota trimestral del gimnasio Vértice?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "test-24",
+      "question": "¿Cuánto cuesta la vacuna de la rabia para gatos en la clínica?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "test-25",
+      "question": "¿Cuál es la tarifa de una consulta veterinaria a domicilio?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "test-26",
+      "question": "¿Cuántos días dura el préstamo de revistas en la biblioteca?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "test-27",
+      "question": "¿Cuánto cuesta el billete de la línea nocturna N1?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "test-28",
+      "question": "¿Cuánto tarda en caducar un token de refresco en Orbe?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "test-29",
+      "question": "¿Cuál es el teléfono del hotel?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "test-30",
+      "question": "¿Qué horario tiene el gimnasio el 24 de diciembre?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "de 06:00 a 23:00",
       "should_abstain": false,
       "abstained": true,
       "correct": false,
@@ -206,542 +560,6 @@
       "reference_recall": 0.0,
       "citation_count": 0,
       "evidence_terms_covered": false,
-      "faithfulness_judge": null,
-      "citations": []
-    },
-    {
-      "id": "orbe-10",
-      "question": "¿En qué formatos se exportan los resultados?",
-      "answer": "Los resultados se pueden exportar en formato CSV o PDF.",
-      "reference_answer": "CSV y PDF",
-      "should_abstain": false,
-      "abstained": false,
-      "correct": false,
-      "correct_recall": true,
-      "answer_token_f1": 0.30769230769230765,
-      "reference_recall": 1.0,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
-      "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Documentos y registros\nEl servicio acepta archivos CSV y JSON de hasta 25 MB por archivo. Cada registro incluye un cliente, una fecha y un código. Los registros se conservan durante 180 días. La búsqueda no distingue entre mayúsculas y minúsculas y admite hasta 10 palabras clave. Los resultados se pueden exportar en formato CSV o PDF."
-        }
-      ]
-    },
-    {
-      "id": "orbe-11",
-      "question": "¿Cuál es la ruta base de la API?",
-      "answer": "/v1",
-      "reference_answer": "/v1",
-      "should_abstain": false,
-      "abstained": false,
-      "correct": true,
-      "correct_recall": true,
-      "answer_token_f1": 1.0,
-      "reference_recall": 1.0,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
-      "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > API\nLa API usa la ruta base `/v1`. La autenticación se realiza con tokens Bearer, que caducan a los 60 minutos. El límite es de 120 solicitudes por minuto. Cuando se supera, la API devuelve HTTP 429 y una cabecera `Retry-After: 30`. Cada lote admite hasta 500 registros. Los identificadores de registro empiezan por `ORB-`."
-        }
-      ]
-    },
-    {
-      "id": "orbe-12",
-      "question": "¿Cómo se autentica un usuario en la API?",
-      "answer": "La API usa autenticación con tokens Bearer.",
-      "reference_answer": "Con tokens Bearer",
-      "should_abstain": false,
-      "abstained": false,
-      "correct": true,
-      "correct_recall": true,
-      "answer_token_f1": 0.6,
-      "reference_recall": 1.0,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
-      "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > API\nLa API usa la ruta base `/v1`. La autenticación se realiza con tokens Bearer, que caducan a los 60 minutos. El límite es de 120 solicitudes por minuto. Cuando se supera, la API devuelve HTTP 429 y una cabecera `Retry-After: 30`. Cada lote admite hasta 500 registros. Los identificadores de registro empiezan por `ORB-`."
-        }
-      ]
-    },
-    {
-      "id": "orbe-13",
-      "question": "¿Cuánto tarda en caducar un token?",
-      "answer": "Los tokens caducan a los 60 minutos.",
-      "reference_answer": "60 minutos",
-      "should_abstain": false,
-      "abstained": false,
-      "correct": false,
-      "correct_recall": true,
-      "answer_token_f1": 0.4444444444444445,
-      "reference_recall": 1.0,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
-      "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > API\nLa API usa la ruta base `/v1`. La autenticación se realiza con tokens Bearer, que caducan a los 60 minutos. El límite es de 120 solicitudes por minuto. Cuando se supera, la API devuelve HTTP 429 y una cabecera `Retry-After: 30`. Cada lote admite hasta 500 registros. Los identificadores de registro empiezan por `ORB-`."
-        }
-      ]
-    },
-    {
-      "id": "orbe-14",
-      "question": "¿Cuál es el límite de solicitudes por minuto?",
-      "answer": "El límite de solicitudes por minuto es de 120.",
-      "reference_answer": "120 solicitudes por minuto",
-      "should_abstain": false,
-      "abstained": false,
-      "correct": true,
-      "correct_recall": true,
-      "answer_token_f1": 0.6153846153846153,
-      "reference_recall": 1.0,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
-      "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > API\nLa API usa la ruta base `/v1`. La autenticación se realiza con tokens Bearer, que caducan a los 60 minutos. El límite es de 120 solicitudes por minuto. Cuando se supera, la API devuelve HTTP 429 y una cabecera `Retry-After: 30`. Cada lote admite hasta 500 registros. Los identificadores de registro empiezan por `ORB-`."
-        }
-      ]
-    },
-    {
-      "id": "orbe-15",
-      "question": "¿Qué devuelve la API cuando se supera el límite?",
-      "answer": "Cuando se supera el límite de solicitudes permitidas por minuto, la API devuelve una respuesta HTTP 429 y una cabecera `Retry-After: 30`.",
-      "reference_answer": "HTTP 429 y Retry-After: 30",
-      "should_abstain": false,
-      "abstained": false,
-      "correct": false,
-      "correct_recall": true,
-      "answer_token_f1": 0.41379310344827586,
-      "reference_recall": 1.0,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
-      "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > API\nLa API usa la ruta base `/v1`. La autenticación se realiza con tokens Bearer, que caducan a los 60 minutos. El límite es de 120 solicitudes por minuto. Cuando se supera, la API devuelve HTTP 429 y una cabecera `Retry-After: 30`. Cada lote admite hasta 500 registros. Los identificadores de registro empiezan por `ORB-`."
-        }
-      ]
-    },
-    {
-      "id": "orbe-16",
-      "question": "¿Cuántos registros admite un lote?",
-      "answer": "Un lote admite hasta 500 registros.",
-      "reference_answer": "500 registros",
-      "should_abstain": false,
-      "abstained": false,
-      "correct": true,
-      "correct_recall": true,
-      "answer_token_f1": 0.5,
-      "reference_recall": 1.0,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
-      "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > API\nLa API usa la ruta base `/v1`. La autenticación se realiza con tokens Bearer, que caducan a los 60 minutos. El límite es de 120 solicitudes por minuto. Cuando se supera, la API devuelve HTTP 429 y una cabecera `Retry-After: 30`. Cada lote admite hasta 500 registros. Los identificadores de registro empiezan por `ORB-`."
-        }
-      ]
-    },
-    {
-      "id": "orbe-17",
-      "question": "¿Con qué prefijo empiezan los identificadores?",
-      "answer": "Los identificadores de registro empiezan por `ORB-`.",
-      "reference_answer": "ORB-",
-      "should_abstain": false,
-      "abstained": false,
-      "correct": false,
-      "correct_recall": true,
-      "answer_token_f1": 0.25,
-      "reference_recall": 1.0,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
-      "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > API\nLa API usa la ruta base `/v1`. La autenticación se realiza con tokens Bearer, que caducan a los 60 minutos. El límite es de 120 solicitudes por minuto. Cuando se supera, la API devuelve HTTP 429 y una cabecera `Retry-After: 30`. Cada lote admite hasta 500 registros. Los identificadores de registro empiezan por `ORB-`."
-        }
-      ]
-    },
-    {
-      "id": "orbe-18",
-      "question": "¿Qué estados puede tener un registro?",
-      "answer": "Los estados posibles de un registro son pendiente, procesando, completado y fallido.",
-      "reference_answer": "Pendiente, procesando, completado y fallido",
-      "should_abstain": false,
-      "abstained": false,
-      "correct": true,
-      "correct_recall": true,
-      "answer_token_f1": 0.5882352941176471,
-      "reference_recall": 1.0,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
-      "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Procesamiento\nLos estados posibles de un registro son pendiente, procesando, completado y fallido. El servicio realiza hasta 3 reintentos y espera 10 segundos entre ellos."
-        }
-      ]
-    },
-    {
-      "id": "orbe-19",
-      "question": "¿Cuántos reintentos realiza el servicio?",
-      "answer": "El servicio realiza hasta 3 reintentos.",
-      "reference_answer": "3 reintentos",
-      "should_abstain": false,
-      "abstained": false,
-      "correct": true,
-      "correct_recall": true,
-      "answer_token_f1": 0.5,
-      "reference_recall": 1.0,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
-      "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Procesamiento\nLos estados posibles de un registro son pendiente, procesando, completado y fallido. El servicio realiza hasta 3 reintentos y espera 10 segundos entre ellos."
-        }
-      ]
-    },
-    {
-      "id": "orbe-20",
-      "question": "¿Cuánto espera entre reintentos?",
-      "answer": "10 segundos",
-      "reference_answer": "10 segundos",
-      "should_abstain": false,
-      "abstained": false,
-      "correct": true,
-      "correct_recall": true,
-      "answer_token_f1": 1.0,
-      "reference_recall": 1.0,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
-      "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Procesamiento\nLos estados posibles de un registro son pendiente, procesando, completado y fallido. El servicio realiza hasta 3 reintentos y espera 10 segundos entre ellos."
-        }
-      ]
-    },
-    {
-      "id": "orbe-21",
-      "question": "¿Cuál es la zona horaria del servicio?",
-      "answer": "La zona horaria del servicio es `Europe/Madrid`.",
-      "reference_answer": "Europe/Madrid",
-      "should_abstain": false,
-      "abstained": false,
-      "correct": false,
-      "correct_recall": true,
-      "answer_token_f1": 0.4,
-      "reference_recall": 1.0,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
-      "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Horario y soporte\nLa zona horaria del servicio es `Europe/Madrid`. El equipo de soporte atiende de lunes a viernes, de 09:00 a 17:00, hora de Madrid. El correo de soporte es `ayuda@orbe.example`."
-        }
-      ]
-    },
-    {
-      "id": "orbe-22",
-      "question": "¿Qué días atiende soporte?",
-      "answer": "El equipo de soporte atiende de lunes a viernes, de 09:00 a 17:00, hora de Madrid.",
-      "reference_answer": "De lunes a viernes",
-      "should_abstain": false,
-      "abstained": false,
-      "correct": false,
-      "correct_recall": true,
-      "answer_token_f1": 0.3636363636363636,
-      "reference_recall": 1.0,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
-      "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Horario y soporte\nLa zona horaria del servicio es `Europe/Madrid`. El equipo de soporte atiende de lunes a viernes, de 09:00 a 17:00, hora de Madrid. El correo de soporte es `ayuda@orbe.example`."
-        }
-      ]
-    },
-    {
-      "id": "orbe-23",
-      "question": "¿Cuál es el horario de soporte?",
-      "answer": "El equipo de soporte atiende de lunes a viernes, de 09:00 a 17:00, hora de Madrid.",
-      "reference_answer": "De 09:00 a 17:00, hora de Madrid",
-      "should_abstain": false,
-      "abstained": false,
-      "correct": true,
-      "correct_recall": true,
-      "answer_token_f1": 0.6666666666666666,
-      "reference_recall": 1.0,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
-      "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Horario y soporte\nLa zona horaria del servicio es `Europe/Madrid`. El equipo de soporte atiende de lunes a viernes, de 09:00 a 17:00, hora de Madrid. El correo de soporte es `ayuda@orbe.example`."
-        }
-      ]
-    },
-    {
-      "id": "orbe-24",
-      "question": "¿Cuál es el correo de soporte?",
-      "answer": "El correo de soporte es `ayuda@orbe.example`.",
-      "reference_answer": "ayuda@orbe.example",
-      "should_abstain": false,
-      "abstained": false,
-      "correct": true,
-      "correct_recall": true,
-      "answer_token_f1": 0.5454545454545454,
-      "reference_recall": 1.0,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
-      "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Horario y soporte\nLa zona horaria del servicio es `Europe/Madrid`. El equipo de soporte atiende de lunes a viernes, de 09:00 a 17:00, hora de Madrid. El correo de soporte es `ayuda@orbe.example`."
-        }
-      ]
-    },
-    {
-      "id": "orbe-25",
-      "question": "¿Con qué algoritmo se cifran los datos almacenados?",
-      "answer": "Los datos almacenados se cifran con AES-256.",
-      "reference_answer": "AES-256",
-      "should_abstain": false,
-      "abstained": false,
-      "correct": false,
-      "correct_recall": true,
-      "answer_token_f1": 0.4,
-      "reference_recall": 1.0,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
-      "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Seguridad y copias\nLos datos almacenados se cifran con AES-256. Las conexiones usan TLS 1.2. Se hace una copia de seguridad diaria a las 02:00 y cada copia se conserva durante 14 días. Una solicitud de eliminación de datos se completa en un máximo de 7 días naturales."
-        }
-      ]
-    },
-    {
-      "id": "orbe-26",
-      "question": "¿Qué protocolo se usa para las conexiones?",
-      "answer": "TLS 1.2",
-      "reference_answer": "TLS 1.2",
-      "should_abstain": false,
-      "abstained": false,
-      "correct": true,
-      "correct_recall": true,
-      "answer_token_f1": 1.0,
-      "reference_recall": 1.0,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
-      "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Seguridad y copias\nLos datos almacenados se cifran con AES-256. Las conexiones usan TLS 1.2. Se hace una copia de seguridad diaria a las 02:00 y cada copia se conserva durante 14 días. Una solicitud de eliminación de datos se completa en un máximo de 7 días naturales."
-        }
-      ]
-    },
-    {
-      "id": "orbe-27",
-      "question": "¿A qué hora se hacen las copias de seguridad?",
-      "answer": "Las copias de seguridad se hacen a las 02:00.",
-      "reference_answer": "A las 02:00",
-      "should_abstain": false,
-      "abstained": false,
-      "correct": true,
-      "correct_recall": true,
-      "answer_token_f1": 0.5714285714285715,
-      "reference_recall": 1.0,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
-      "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Seguridad y copias\nLos datos almacenados se cifran con AES-256. Las conexiones usan TLS 1.2. Se hace una copia de seguridad diaria a las 02:00 y cada copia se conserva durante 14 días. Una solicitud de eliminación de datos se completa en un máximo de 7 días naturales."
-        }
-      ]
-    },
-    {
-      "id": "orbe-28",
-      "question": "¿Cuántos días se conservan las copias de seguridad?",
-      "answer": "Las copias de seguridad se conservan durante 14 días.",
-      "reference_answer": "14 días",
-      "should_abstain": false,
-      "abstained": false,
-      "correct": false,
-      "correct_recall": true,
-      "answer_token_f1": 0.3636363636363636,
-      "reference_recall": 1.0,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
-      "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Seguridad y copias\nLos datos almacenados se cifran con AES-256. Las conexiones usan TLS 1.2. Se hace una copia de seguridad diaria a las 02:00 y cada copia se conserva durante 14 días. Una solicitud de eliminación de datos se completa en un máximo de 7 días naturales."
-        }
-      ]
-    },
-    {
-      "id": "orbe-29",
-      "question": "¿En cuánto tiempo se elimina una solicitud de datos?",
-      "answer": "Una solicitud de eliminación de datos se completa en un máximo de 7 días naturales.",
-      "reference_answer": "Hasta 7 días naturales",
-      "should_abstain": false,
-      "abstained": false,
-      "correct": false,
-      "correct_recall": false,
-      "answer_token_f1": 0.31578947368421056,
-      "reference_recall": 0.75,
-      "citation_count": 1,
-      "evidence_terms_covered": true,
-      "faithfulness_judge": null,
-      "citations": [
-        {
-          "source": "manual_demo.md",
-          "page": 1,
-          "text": "Manual de demostración del sistema Orbe > Seguridad y copias\nLos datos almacenados se cifran con AES-256. Las conexiones usan TLS 1.2. Se hace una copia de seguridad diaria a las 02:00 y cada copia se conserva durante 14 días. Una solicitud de eliminación de datos se completa en un máximo de 7 días naturales."
-        }
-      ]
-    },
-    {
-      "id": "orbe-30",
-      "question": "¿La aplicación ofrece inicio de sesión con Google?",
-      "answer": "No lo sé con los documentos disponibles.",
-      "reference_answer": "",
-      "should_abstain": true,
-      "abstained": true,
-      "correct": true,
-      "correct_recall": true,
-      "answer_token_f1": null,
-      "reference_recall": null,
-      "citation_count": 0,
-      "evidence_terms_covered": null,
-      "faithfulness_judge": null,
-      "citations": []
-    },
-    {
-      "id": "orbe-31",
-      "question": "¿Cuál es el precio anual de la suscripción?",
-      "answer": "No lo sé con los documentos disponibles.",
-      "reference_answer": "",
-      "should_abstain": true,
-      "abstained": true,
-      "correct": true,
-      "correct_recall": true,
-      "answer_token_f1": null,
-      "reference_recall": null,
-      "citation_count": 0,
-      "evidence_terms_covered": null,
-      "faithfulness_judge": null,
-      "citations": []
-    },
-    {
-      "id": "orbe-32",
-      "question": "¿Dónde están ubicadas las oficinas de Orbe?",
-      "answer": "No lo sé con los documentos disponibles.",
-      "reference_answer": "",
-      "should_abstain": true,
-      "abstained": true,
-      "correct": true,
-      "correct_recall": true,
-      "answer_token_f1": null,
-      "reference_recall": null,
-      "citation_count": 0,
-      "evidence_terms_covered": null,
-      "faithfulness_judge": null,
-      "citations": []
-    },
-    {
-      "id": "orbe-33",
-      "question": "¿Qué proveedor de nube utiliza Orbe?",
-      "answer": "No lo sé con los documentos disponibles.",
-      "reference_answer": "",
-      "should_abstain": true,
-      "abstained": true,
-      "correct": true,
-      "correct_recall": true,
-      "answer_token_f1": null,
-      "reference_recall": null,
-      "citation_count": 0,
-      "evidence_terms_covered": null,
-      "faithfulness_judge": null,
-      "citations": []
-    },
-    {
-      "id": "orbe-34",
-      "question": "¿Orbe tiene una aplicación móvil para iPhone?",
-      "answer": "No lo sé con los documentos disponibles.",
-      "reference_answer": "",
-      "should_abstain": true,
-      "abstained": true,
-      "correct": true,
-      "correct_recall": true,
-      "answer_token_f1": null,
-      "reference_recall": null,
-      "citation_count": 0,
-      "evidence_terms_covered": null,
-      "faithfulness_judge": null,
-      "citations": []
-    },
-    {
-      "id": "orbe-35",
-      "question": "¿En qué año se fundó la empresa?",
-      "answer": "No lo sé con los documentos disponibles.",
-      "reference_answer": "",
-      "should_abstain": true,
-      "abstained": true,
-      "correct": true,
-      "correct_recall": true,
-      "answer_token_f1": null,
-      "reference_recall": null,
-      "citation_count": 0,
-      "evidence_terms_covered": null,
       "faithfulness_judge": null,
       "citations": []
     }

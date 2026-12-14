@@ -14,7 +14,11 @@ Leer esto primero: resume la sesión que llevó el proyecto a v1.0. Lo de debajo
 - **UI**: panel y chat rediseñados (oscuro + dorado, sin marcas de terceros), lista/borrado de documentos, citas clicables, tabla de resultados por caso. Verificado en Chrome contra la API real.
 - E4 (mpnet) 88,6 % y E6 (e5-small, umbral 0,21 calibrado en desarrollo) 97,1 % en desarrollo pero 92 % y 1/7 inventada en validación: ambos descartados. Se mantiene MiniLM. El almacén calcula los embeddings él mismo (prefijos configurables) y usa una colección por modelo; con MiniLM reproduce exactamente E2.
 - Licencia MIT añadida. Subido a GitHub con CI en verde.
-- Pendiente: ampliar validación, corpus público real, juez independiente.
+- Validación ampliada a 60 casos y 5 documentos (PDF de 2 páginas y tabla Markdown incluidos): 88,3 %, pero 4/18 inventadas en preguntas casi respondibles (anual vs mensual, vacuna vs microchip).
+- Conjunto de prueba `evals/test.jsonl` + `evals/test/` fijado en git con SHA256SUMS antes de ajustar (commit efe5a94). T1 (configuración por defecto): 70 %, 5/13 inventadas. Ejecutado una vez; no usarlo para decidir.
+- Detección de abstención ampliada ("no se menciona", "no hay información"...). Verificador: v1 demasiado estricto (79 % falsas abstenciones); v2 = modo estricto opcional `VERIFY_ANSWERS` (0 inventadas, 24-36 % falsas abstenciones). Por defecto apagado.
+- T2 (modo estricto en prueba) se interrumpió por falta de memoria: pendiente.
+- Pendiente: probar qwen2.5:7b para las preguntas casi respondibles (con un conjunto de prueba nuevo), corpus público real, juez independiente.
 
 Este es el registro de continuidad del proyecto. Léelo antes de modificar código. El usuario pidió autonomía, documentación persistente y que el dashboard muestre el avance para no tener que preguntar por el estado.
 

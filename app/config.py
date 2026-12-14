@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     ollama_model: str = 'qwen2.5:3b'
     ollama_timeout: float = Field(default=120.0, gt=0)
     ollama_num_ctx: int = Field(default=4096, ge=1024)
+    # Modo estricto: segunda consulta al modelo que comprueba que la evidencia contiene exactamente el dato pedido.
+    # Con qwen2.5:3b elimina las respuestas a preguntas "casi respondibles" pero rechaza ~25-35 % de respuestas
+    # correctas (informes E8/V5), por eso no está activo por defecto.
+    verify_answers: bool = False
     top_k: int = Field(default=5, ge=1, le=20)
     max_distance: float = Field(default=0.75, gt=0, le=2)
     # Cobertura mínima (0..1) del peso IDF de la pregunta para aceptar un fragmento solo por coincidencia léxica.

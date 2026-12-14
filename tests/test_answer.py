@@ -13,8 +13,16 @@ PASSAGES = [
 ]
 
 
-def fake_client(content: str):
-    client = SimpleNamespace(chat=AsyncMock(return_value={'message': {'content': content}}))
+@pytest.fixture(autouse=True)
+def no_verification_by_default(monkeypatch):
+    # La verificación se prueba aparte; aquí cada prueba simula una sola llamada al modelo.
+    monkeypatch.setattr(answer_module.settings, 'verify_answers', False)
+
+
+def fake_client(*contents: str):
+    replies = [{'message': {'content': c}} for c in contents]
+    client = SimpleNamespace(chat=AsyncMock(side_effect=replies if len(replies) > 1 else None,
+                                            return_value=replies[0]))
     return patch.object(answer_module.ollama, 'AsyncClient', return_value=client), client
 
 
@@ -27,6 +35,10 @@ async def ask(content: str, passages=PASSAGES):
 @pytest.mark.parametrize('text, expected', [
     (UNKNOWN_ANSWER, True), ('no lo sé con los documentos disponibles [S1]', True), ('"No lo se."', True),
     ('', True), ('  ', True), ('La prueba dura 14 días.', False), ('No, no distingue mayúsculas.', False),
+    ('El teléfono no está mencionado en el contexto proporcionado.', True), ('No hay información sobre eso.', True),
+    ('No se especifica el precio [S2].', True), ('El dato no aparece en los documentos.', True),
+    ('No se admiten gatos [S1].', False), ('La sala no está disponible los domingos.', False),
+    ('Las bicicletas no plegables no pueden subir.', False),
 ])
 def test_is_abstention(text, expected):
     assert is_abstention(text) is expected
@@ -88,3 +100,36 @@ async def test_unsafe_outputs_become_abstentions(content, reason):
 async def test_spanish_keys_are_accepted():
     result, _ = await ask(json.dumps({'respuesta': 'Usa /v1.', 'citaciones': ['S2']}))
     assert not result['abstained'] and result['citations'][0]['id'] == 'S2'
+
+
+async def test_verification_rejects_near_miss(monkeypatch):
+    monkeypatch.setattr(answer_module.settings, 'verify_answers', True)
+    patcher, client = fake_client(json.dumps({'answer': 'El abono anual cuesta 32 euros [S1].', 'citations': ['S1']}),
+                                  json.dumps({'supported': False}))
+    with patcher:
+        result = await answer_question('¿Cuánto cuesta el abono anual?', PASSAGES)
+    assert result['abstained'] and result['reason'] == 'failed_verification'
+    assert client.chat.await_count == 2
+    verify_prompt = client.chat.await_args_list[1].kwargs['messages'][0]['content']
+    assert '¿Cuánto cuesta el abono anual?' in verify_prompt and PASSAGES[0]['text'] in verify_prompt
+
+
+@pytest.mark.parametrize('verdict, abstains', [
+    ({'supported': True}, False), ({'supported': 'sí'}, False), ({'supported': 'true'}, False),
+    ({'supported': False}, True), ({'supported': 'quizá'}, True), ({}, True), ('no es json', True),
+])
+async def test_verification_only_accepts_explicit_yes(monkeypatch, verdict, abstains):
+    monkeypatch.setattr(answer_module.settings, 'verify_answers', True)
+    second = verdict if isinstance(verdict, str) else json.dumps(verdict)
+    patcher, _ = fake_client(json.dumps({'answer': 'Dura 14 días [S1].', 'citations': ['S1']}), second)
+    with patcher:
+        result = await answer_question('¿Cuánto dura la prueba?', PASSAGES)
+    assert result['abstained'] is abstains
+
+
+async def test_verification_not_called_when_model_already_abstains(monkeypatch):
+    monkeypatch.setattr(answer_module.settings, 'verify_answers', True)
+    patcher, client = fake_client(json.dumps({'answer': UNKNOWN_ANSWER, 'citations': []}))
+    with patcher:
+        await answer_question('x?', PASSAGES)
+    assert client.chat.await_count == 1

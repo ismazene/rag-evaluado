@@ -1,6 +1,6 @@
 {
   "project": "RAG Evaluado",
-  "updated_at": "2026-12-14T17:03:23.602447+00:00",
+  "updated_at": "2026-12-14T18:37:58.724743+00:00",
   "agents": {
     "primary": 1,
     "delegated": 0,
@@ -42,9 +42,9 @@
     }
   },
   "current": {
-    "title": "Evaluación completada · resultados actualizados",
-    "state": "En curso",
-    "detail": "La pasada terminó. Se guardaron las métricas y el dashboard ya compara esta ejecución con las anteriores."
+    "title": "v1.0 · límites medidos",
+    "state": "Completado",
+    "detail": "Desarrollo 94,3 %. Validación (60 casos) 88,3 % con 4/18 inventadas en preguntas casi respondibles; prueba final 70 %. Modo estricto opcional."
   },
   "stages": [
     {
@@ -75,7 +75,7 @@
     {
       "name": "Evaluación y métricas",
       "state": "Completado",
-      "detail": "35 casos medidos con umbral 0.21; informe guardado en reports/latest.json."
+      "detail": "35 casos medidos con umbral 0.75; informe guardado en reports/latest.json."
     },
     {
       "name": "Chat RAG para usuarios",
@@ -113,6 +113,22 @@
   ],
   "activity": [
     {
+      "time": "18:37",
+      "text": "Evaluación guardada: umbral 0.75, acierto 51.4%, falsas abstenciones 24.1%."
+    },
+    {
+      "time": "18:30",
+      "text": "Evaluación automática iniciada desde el proyecto."
+    },
+    {
+      "time": "18:11",
+      "text": "Evaluación guardada: umbral 0.75, acierto 25.7%, falsas abstenciones 79.3%."
+    },
+    {
+      "time": "18:03",
+      "text": "Evaluación automática iniciada desde el proyecto."
+    },
+    {
       "time": "17:03",
       "text": "Evaluación guardada: umbral 0.21, acierto 60.0%, falsas abstenciones 0.0%."
     },
@@ -127,22 +143,6 @@
     {
       "time": "16:53",
       "text": "Evaluación automática iniciada desde el proyecto."
-    },
-    {
-      "time": "16:52",
-      "text": "Evaluación guardada: umbral 0.75, acierto 62.9%, falsas abstenciones 3.5%."
-    },
-    {
-      "time": "16:47",
-      "text": "Evaluación automática iniciada desde el proyecto."
-    },
-    {
-      "time": "17:09",
-      "text": "Versión 1.0: búsqueda híbrida, validación con documentos nuevos, 109 pruebas y CI."
-    },
-    {
-      "time": "16:07",
-      "text": "Evaluación guardada: umbral 0.75, acierto 57.1%, falsas abstenciones 3.5%."
     }
   ],
   "evaluation": {
@@ -232,6 +232,24 @@
         "false_abstention_rate_on_answerable": 0.0
       },
       {
+        "name": "E7 · verificación v1 (descartada)",
+        "threshold": 0.75,
+        "accuracy_rate": 0.2571,
+        "accuracy_rate_recall": 0.3143,
+        "answerable_mean_token_f1": 0.1167,
+        "citation_evidence_anchor_rate": 0.2069,
+        "false_abstention_rate_on_answerable": 0.7931
+      },
+      {
+        "name": "E8 · modo estricto (opcional)",
+        "threshold": 0.75,
+        "accuracy_rate": 0.5143,
+        "accuracy_rate_recall": 0.7714,
+        "answerable_mean_token_f1": 0.394,
+        "citation_evidence_anchor_rate": 0.7586,
+        "false_abstention_rate_on_answerable": 0.2414
+      },
+      {
         "name": "v1.0 · versión final",
         "accuracy_rate": 0.5714,
         "accuracy_rate_recall": 0.9429,
@@ -242,8 +260,8 @@
       }
     ],
     "run_state": "completed",
-    "run_finished_at": "2026-12-14T17:03:23.602414+00:00",
-    "run_started_at": "2026-12-14T16:58:53.401437+00:00",
+    "run_finished_at": "2026-12-14T18:37:58.724702+00:00",
+    "run_started_at": "2026-12-14T18:30:16.830033+00:00",
     "accuracy_rate_recall": 0.9429,
     "answerable_mean_reference_recall": 0.9569
   }

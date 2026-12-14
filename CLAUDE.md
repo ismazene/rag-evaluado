@@ -16,7 +16,7 @@ docker compose up -d --build                      # arrancar todo
 docker compose exec ollama ollama pull qwen2.5:3b # primera vez
 docker compose exec -T api python -m app.evaluation.runner --no-judge   # evaluación de 35 casos (varios minutos)
 docker compose exec -T api python -m app.evaluation.runner --no-judge --dataset evals/holdout.jsonl   # validación (indexar antes los 3 documentos de evals/)
-pip install -r requirements-dev.txt; ruff check app tests; pytest --cov   # 107 pruebas offline
+pip install -r requirements-dev.txt; ruff check app tests; pytest --cov   # 123 pruebas offline
 pytest -m e2e                                                             # contra la pila real
 ```
 

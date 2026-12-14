@@ -8,15 +8,18 @@ Asistente local de preguntas sobre documentos (RAG: Retrieval-Augmented Generati
 
 ## Resultados (v1.0)
 
-| | Desarrollo (Orbe, 35 casos) | Validación (3 documentos, 25 casos no vistos) |
-| --- | ---: | ---: |
-| **Acierto (contenido)** | **94,3 %** (33/35) | **100 %** (25/25) |
-| Falsas abstenciones | 3,4 % (1/29) | 0 % (0/18) |
-| Abstención correcta sin fuente | 100 % (6/6) | 100 % (7/7) |
-| **Respuestas inventadas sin fuente** | **0 %** | **0 %** |
-| Evidencia de referencia en las citas | 96,6 % | 100 % |
+Tres conjuntos de preguntas, de más a menos "visto" durante el desarrollo:
 
-Línea base (código anterior a v1.0, mismo modelo): 74,3 % en desarrollo y 92 % en validación, con **1 respuesta inventada de 7** en validación.
+| | Desarrollo (35) | Validación (60) | **Prueba final (30)** |
+| --- | ---: | ---: | ---: |
+| Documentos indexados a la vez | 1 | 5 | 6 |
+| **Acierto (contenido)** | **94,3 %** | **88,3 %** | **70,0 %** |
+| Falsas abstenciones | 3,4 % (1/29) | 0 % (0/42) | 5,9 % (1/17) |
+| **Respuestas inventadas sin fuente** | **0 %** (0/6) | **22,2 %** (4/18) | **38,5 %** (5/13) |
+
+**El punto débil medido son las preguntas "casi respondibles".** Por ejemplo, se pregunta por el abono *anual* y el documento solo tiene el *mensual*, o por el teléfono del hotel y solo hay el de la biblioteca. Ahí el modelo de 3B tiende a contestar con el dato parecido. El conjunto de prueba se escribió a propósito con 13 trampas de este tipo, se fijó en git (con su hash) antes de tocar nada y se ejecutó una sola vez. Por eso su cifra es la más baja y la más fiable.
+
+Hay un **modo estricto** opcional (`VERIFY_ANSWERS=true`): una segunda consulta comprueba que la evidencia contiene exactamente el dato pedido. En desarrollo y validación elimina todas las respuestas inventadas (0/6 y 0/18), pero rechaza el 24 % y el 36 % de las preguntas que sí tienen respuesta. Con un modelo tan pequeño, el compromiso no compensa por defecto. Su medición en el conjunto de prueba se interrumpió por falta de memoria en el equipo y está pendiente.
 
 ## Vista previa
 
@@ -74,7 +77,7 @@ app/retrieval/     búsqueda híbrida (store.py) y generación con citas (answer
 app/evaluation/    métricas y runner reproducible
 app/static/        panel y chat web (HTML/JS sin dependencias)
 evals/             corpus de desarrollo (Orbe) y conjunto de validación (holdout/)
-tests/             111 pruebas: unitarias, de propiedades, de API y extremo a extremo
+tests/             127 pruebas: unitarias, de propiedades, de API y extremo a extremo
 reports/           informes medidos en JSON; reports/experimentos guarda cada paso
 .github/workflows/ CI: lint, pruebas con cobertura y construcción de la imagen
 ```
@@ -108,7 +111,7 @@ curl.exe -X POST http://localhost:8000/api/documents -F "file=@evals/manual_demo
 curl.exe -X POST http://localhost:8000/api/ask -H "Content-Type: application/json" -d "{\"question\":\"¿Cuánto dura la prueba gratuita?\"}"
 ```
 
-Configuración por variables de entorno o `.env` (ver `app/config.py`): `TOP_K`, `MAX_DISTANCE`, `MIN_LEXICAL_SCORE`, `CHUNK_SIZE`, `MAX_UPLOAD_MB`, `OLLAMA_MODEL`, `API_KEY`…
+Configuración por variables de entorno o `.env` (ver `app/config.py`): `TOP_K`, `MAX_DISTANCE`, `MIN_LEXICAL_SCORE`, `CHUNK_SIZE`, `MAX_UPLOAD_MB`, `OLLAMA_MODEL`, `VERIFY_ANSWERS` (modo estricto), `API_KEY`…
 
 **Actualizar desde una versión anterior a v1.0**: el contenedor ya no corre como root y la fragmentación cambió. Borra `data/chroma` (se regenera) y vuelve a subir los documentos.
 
@@ -117,7 +120,8 @@ Configuración por variables de entorno o `.env` (ver `app/config.py`): `TOP_K`,
 Dos conjuntos:
 
 - **Desarrollo** (`evals/dataset.jsonl`): 35 preguntas sobre el manual ficticio de Orbe (29 respondibles, 6 sin respuesta). Es el que se usó para decidir los cambios.
-- **Validación** (`evals/holdout.jsonl`): 25 preguntas nuevas (18 respondibles, 7 sin respuesta) sobre dos documentos ficticios que no existían al diseñar los cambios: una guía de biblioteca en Markdown y unas normas de gimnasio en texto plano sin títulos. Se evalúa con los **tres documentos indexados a la vez**, así que el sistema tiene que elegir el documento correcto. Incluye una trampa: una pregunta sobre "multas" en Orbe que no existen.
+- **Validación** (`evals/holdout.jsonl`, `evals/holdout/`): 60 preguntas (42 respondibles, 18 sin respuesta) sobre cuatro documentos ficticios: una guía de biblioteca (Markdown), unas normas de gimnasio (texto plano sin títulos), un PDF de dos páginas de una clínica veterinaria (generado por `generar_pdf.py`) y unas tarifas de autobús en una tabla Markdown. Se evalúa con **los cinco documentos indexados a la vez**. Las 25 primeras se escribieron antes de los cambios de v1.0 (resultado: 25/25). Las 35 siguientes se añadieron después y destaparon el problema de las preguntas casi respondibles.
+- **Prueba final** (`evals/test.jsonl`, `evals/test/`): 30 preguntas sobre un sexto documento (hotel) y trampas sobre todos los demás. Se fijó en git con `SHA256SUMS` antes de cualquier ajuste y no se usa para decidir nada.
 
 ```powershell
 docker compose exec -T api python -m app.evaluation.runner --no-judge --label "mi prueba"
@@ -140,6 +144,8 @@ Pasos medidos, cambiando una sola cosa cada vez (informes en `reports/experiment
 | E3b | E2 + análisis robusto de la salida | 94,3 % | 57,1 % | 3,4 % | 0 % |
 | E4 | E3b con embeddings `paraphrase-multilingual-mpnet-base-v2` | 88,6 % | 62,9 % | 3,4 % | 0 % |
 | E6 | E3b con embeddings `multilingual-e5-small` (umbral 0,21) | 97,1 % | 60,0 % | 0 % | 0 % |
+| E7 | + verificador v1 | 31,4 % | — | 79,3 % | 0 % |
+| E8 | + verificador v2 (modo estricto, opcional) | 77,1 % | — | 24,1 % | 0 % |
 
 **E3 se descartó**: subió el F1 porque las respuestas eran más cortas, pero inventó una respuesta en 1 de las 6 preguntas sin fuente. En este proyecto una respuesta inventada pesa más que una abstención de más.
 
@@ -154,7 +160,8 @@ Lectura honesta:
 
 - Los dos fallos que quedan en desarrollo son reales: `orbe-09` se abstiene porque la pregunta dice "permite como máximo" y el texto "admite hasta" (ni la vía semántica ni la léxica llegan al umbral); `orbe-29` responde "máximo de 7 días" donde la referencia dice "hasta 7 días" (respuesta correcta, pero la métrica no lo reconoce).
 - `orbe-09` se puede "arreglar" bajando un umbral o cambiando de modelo, pero las dos vías se probaron o se descartaron por ajustarse a una pregunta concreta o por empeorar la seguridad en validación. Se prefiere una abstención de más a una respuesta inventada.
-- Los corpus son sintéticos y pequeños; los porcentajes tienen un margen de error amplio. El 100 % de validación son 25 casos, no una garantía.
+- Los corpus son sintéticos y pequeños; los porcentajes tienen un margen de error amplio.
+- Algunos fallos de la métrica no son fallos del sistema: "2 veces" frente a "dos veces", o "de 08:30 a 21:00" frente a "hasta las 21:00". No se ha retocado la métrica después de ver los resultados.
 - El juez de fidelidad (el mismo modelo evaluándose a sí mismo) no se usó en estas cifras.
 
 ## 6. Pruebas
@@ -163,7 +170,7 @@ Lectura honesta:
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements-dev.txt
 ruff check app tests
-pytest --cov                 # 107 pruebas offline, cobertura 94 % en CI
+pytest --cov                 # 123 pruebas offline
 pytest -m e2e                # 4 pruebas contra la pila real (API + Ollama levantados)
 ```
 
@@ -186,10 +193,11 @@ pytest -m e2e                # 4 pruebas contra la pila real (API + Ollama levan
 
 ## 8. Pendiente
 
-1. Ampliar el conjunto de validación: con 25 casos, un solo fallo mueve el resultado 4 puntos.
-2. Un corpus público real con licencia clara y preguntas revisadas por una persona.
-3. Juez de fidelidad con un modelo distinto del que responde.
-4. Con un modelo de embeddings más fuerte (E5), añadir una comprobación de que la respuesta contesta a lo que se pregunta (cuota anual frente a mensual) antes de adoptarlo.
+1. Preguntas casi respondibles: probar un modelo generador mayor (p. ej. `qwen2.5:7b`) como respuesta o como verificador, midiendo en validación y después una sola vez en un conjunto de prueba nuevo.
+2. Medir el modo estricto en el conjunto de prueba (interrumpido por memoria).
+3. Un corpus público real con licencia clara y preguntas revisadas por una persona.
+4. Juez de fidelidad con un modelo distinto del que responde.
+5. Con un modelo de embeddings más fuerte (E5), añadir una comprobación de que la respuesta contesta a lo que se pregunta (cuota anual frente a mensual) antes de adoptarlo.
 
 ## 9. Licencia
 

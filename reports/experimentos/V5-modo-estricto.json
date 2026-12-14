@@ -1,0 +1,1149 @@
+{
+  "total_cases": 60,
+  "accuracy_rate": 0.4667,
+  "accuracy_rate_recall": 0.75,
+  "answerable_mean_reference_recall": 0.6476,
+  "answerable_mean_token_f1": 0.2818,
+  "citation_coverage": 1.0,
+  "citation_evidence_anchor_rate": 0.6429,
+  "faithfulness_judge_rate": null,
+  "faithfulness_judged_count": 0,
+  "unsupported_answer_rate_on_unanswerable": 0.0,
+  "correct_abstention_rate": 1.0,
+  "false_abstention_rate_on_answerable": 0.3571,
+  "correctness_rule": "An answerable response is correct when token F1 >= 0.45; an unanswerable response is correct when it abstains.",
+  "correctness_rule_recall": "accuracy_rate_recall: an answerable response is correct when it contains every content word of the reference and is at most 300 characters; an unanswerable one when it abstains.",
+  "faithfulness_note": "The local Ollama model judges its own answers, so this score is a useful signal, not an independent ground truth.",
+  "generated_at": "2026-12-14T18:50:47.964781+00:00",
+  "model": "qwen2.5:3b",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "retrieval": {
+    "top_k": 5,
+    "max_distance": 0.75,
+    "min_lexical_score": 0.6
+  },
+  "results": [
+    {
+      "id": "val-01",
+      "question": "¿Cuántos libros puedo tener prestados al mismo tiempo en la biblioteca?",
+      "answer": "Puedes llevarse hasta 8 libros a la vez.",
+      "reference_answer": "8 libros",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.4,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "biblioteca_lumen.md",
+          "page": 1,
+          "text": "Guía de la Biblioteca Municipal Lumen > Carné y préstamo\nEl carné de lector es gratuito y se obtiene presentando un documento de identidad. Cada persona puede llevarse en préstamo hasta 8 libros a la vez. El préstamo de libros dura 21 días y se puede renovar dos veces, siempre que nadie haya reservado el ejemplar. Las películas en DVD se prestan durante 7 días."
+        }
+      ]
+    },
+    {
+      "id": "val-02",
+      "question": "¿Cuánto tiempo dura el préstamo de un libro?",
+      "answer": "El préstamo de libros dura 21 días en la Biblioteca Municipal Lumen.",
+      "reference_answer": "21 días",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.2857142857142857,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "biblioteca_lumen.md",
+          "page": 1,
+          "text": "Guía de la Biblioteca Municipal Lumen > Carné y préstamo\nEl carné de lector es gratuito y se obtiene presentando un documento de identidad. Cada persona puede llevarse en préstamo hasta 8 libros a la vez. El préstamo de libros dura 21 días y se puede renovar dos veces, siempre que nadie haya reservado el ejemplar. Las películas en DVD se prestan durante 7 días."
+        }
+      ]
+    },
+    {
+      "id": "val-03",
+      "question": "¿Cuántas veces se puede renovar un préstamo?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "dos veces",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.0,
+      "reference_recall": 0.0,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-04",
+      "question": "¿Qué pasa si devuelvo un libro tarde en la biblioteca?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "Se suspende el préstamo 2 días por cada día de retraso",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.1111111111111111,
+      "reference_recall": 0.0,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-05",
+      "question": "¿A qué hora cierra la sala de lectura de la biblioteca entre semana?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "21:00",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.0,
+      "reference_recall": 0.0,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-06",
+      "question": "¿Qué horario tiene la biblioteca en agosto?",
+      "answer": "La biblioteca en agosto solo abre por las mañanas, de 09:00 a 14:00, y permanece cerrada los domingos.",
+      "reference_answer": "de 09:00 a 14:00",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": 0.4615384615384615,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "biblioteca_lumen.md",
+          "page": 1,
+          "text": "Guía de la Biblioteca Municipal Lumen > Horario\nLa sala de lectura abre de lunes a sábado, de 08:30 a 21:00. En agosto solo abre por las mañanas, de 09:00 a 14:00. Los domingos permanece cerrada."
+        }
+      ]
+    },
+    {
+      "id": "val-07",
+      "question": "¿Cómo se llama la red wifi de la biblioteca?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "LUMEN-LECTORES",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.0,
+      "reference_recall": 0.0,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-08",
+      "question": "¿Cuánto cuesta cada página impresa cuando se supera el límite gratuito?",
+      "answer": "Cuando se supera el límite gratuito de 20 páginas al mes, cada página impresa cuesta 0,10 euros.",
+      "reference_answer": "0,10 euros",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.2857142857142857,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "biblioteca_lumen.md",
+          "page": 1,
+          "text": "Guía de la Biblioteca Municipal Lumen > Servicios\nLa biblioteca ofrece wifi gratuito con la red LUMEN-LECTORES. Cada lector puede imprimir hasta 20 páginas al mes sin coste; a partir de ahí cada página cuesta 0,10 euros. Las salas de estudio en grupo se reservan con un máximo de 3 días de antelación y para un máximo de 6 personas."
+        }
+      ]
+    },
+    {
+      "id": "val-09",
+      "question": "¿Para cuántas personas como máximo se puede reservar una sala de estudio?",
+      "answer": "La sala de estudio en grupo se reserva con un máximo de 6 personas.",
+      "reference_answer": "6 personas",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.25,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "biblioteca_lumen.md",
+          "page": 1,
+          "text": "Guía de la Biblioteca Municipal Lumen > Servicios\nLa biblioteca ofrece wifi gratuito con la red LUMEN-LECTORES. Cada lector puede imprimir hasta 20 páginas al mes sin coste; a partir de ahí cada página cuesta 0,10 euros. Las salas de estudio en grupo se reservan con un máximo de 3 días de antelación y para un máximo de 6 personas."
+        }
+      ]
+    },
+    {
+      "id": "val-10",
+      "question": "¿Cuál es el teléfono de información de la biblioteca?",
+      "answer": "El teléfono de información de la biblioteca es el 900 000 123.",
+      "reference_answer": "900 000 123",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.4,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "biblioteca_lumen.md",
+          "page": 1,
+          "text": "Guía de la Biblioteca Municipal Lumen > Contacto\nEl teléfono de información es el 900 000 123. Las sugerencias se envían al buzón sugerencias@lumen.example."
+        }
+      ]
+    },
+    {
+      "id": "val-11",
+      "question": "¿Cuánto cuesta la cuota mensual del gimnasio?",
+      "answer": "La cuota mensual básica del gimnasio Vértice es de 34 euros.",
+      "reference_answer": "34 euros",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.3076923076923077,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "gimnasio_vertice.txt",
+          "page": 1,
+          "text": "Normas de uso del Gimnasio Vértice (documento ficticio de validación) El gimnasio abre todos los días del año de 06:00 a 23:00, salvo el 25 de diciembre y el 1 de enero, que permanece cerrado. La cuota mensual básica es de 34 euros y la matrícula de alta cuesta 20 euros. Los menores de 16 años no pueden acceder a la sala de musculación. Las clases dirigidas se reservan desde la aplicación con un máximo de 48 horas de antelación. Si una persona no acude a tres clases reservadas en el mismo mes, no podrá reservar durante una semana. Cada clase tiene un aforo máximo de 25 personas. Es obligatorio usar toalla en todas las máquinas. Las taquillas son de uso diario y se vacían cada noche a las 23:30. La piscina climatizada está a 28 grados y el uso de gorro es obligatorio. Para darse de baja hay que avisar con 15 días de antelación al inicio del mes siguiente."
+        }
+      ]
+    },
+    {
+      "id": "val-12",
+      "question": "¿Qué días está cerrado el gimnasio?",
+      "answer": "El gimnasio Vértice permanece cerrado los días 25 de diciembre y 1 de enero.",
+      "reference_answer": "el 25 de diciembre y el 1 de enero",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": 0.6956521739130435,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "gimnasio_vertice.txt",
+          "page": 1,
+          "text": "Normas de uso del Gimnasio Vértice (documento ficticio de validación) El gimnasio abre todos los días del año de 06:00 a 23:00, salvo el 25 de diciembre y el 1 de enero, que permanece cerrado. La cuota mensual básica es de 34 euros y la matrícula de alta cuesta 20 euros. Los menores de 16 años no pueden acceder a la sala de musculación. Las clases dirigidas se reservan desde la aplicación con un máximo de 48 horas de antelación. Si una persona no acude a tres clases reservadas en el mismo mes, no podrá reservar durante una semana. Cada clase tiene un aforo máximo de 25 personas. Es obligatorio usar toalla en todas las máquinas. Las taquillas son de uso diario y se vacían cada noche a las 23:30. La piscina climatizada está a 28 grados y el uso de gorro es obligatorio. Para darse de baja hay que avisar con 15 días de antelación al inicio del mes siguiente."
+        }
+      ]
+    },
+    {
+      "id": "val-13",
+      "question": "¿Con cuánta antelación se pueden reservar las clases dirigidas?",
+      "answer": "Las clases dirigidas se reservan desde la aplicación con un máximo de 48 horas de antelación.",
+      "reference_answer": "48 horas",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.2222222222222222,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "gimnasio_vertice.txt",
+          "page": 1,
+          "text": "Normas de uso del Gimnasio Vértice (documento ficticio de validación) El gimnasio abre todos los días del año de 06:00 a 23:00, salvo el 25 de diciembre y el 1 de enero, que permanece cerrado. La cuota mensual básica es de 34 euros y la matrícula de alta cuesta 20 euros. Los menores de 16 años no pueden acceder a la sala de musculación. Las clases dirigidas se reservan desde la aplicación con un máximo de 48 horas de antelación. Si una persona no acude a tres clases reservadas en el mismo mes, no podrá reservar durante una semana. Cada clase tiene un aforo máximo de 25 personas. Es obligatorio usar toalla en todas las máquinas. Las taquillas son de uso diario y se vacían cada noche a las 23:30. La piscina climatizada está a 28 grados y el uso de gorro es obligatorio. Para darse de baja hay que avisar con 15 días de antelación al inicio del mes siguiente."
+        }
+      ]
+    },
+    {
+      "id": "val-14",
+      "question": "¿Cuál es el aforo de cada clase del gimnasio?",
+      "answer": "El aforo máximo de cada clase es de 25 personas.",
+      "reference_answer": "25 personas",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.33333333333333337,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "gimnasio_vertice.txt",
+          "page": 1,
+          "text": "Normas de uso del Gimnasio Vértice (documento ficticio de validación) El gimnasio abre todos los días del año de 06:00 a 23:00, salvo el 25 de diciembre y el 1 de enero, que permanece cerrado. La cuota mensual básica es de 34 euros y la matrícula de alta cuesta 20 euros. Los menores de 16 años no pueden acceder a la sala de musculación. Las clases dirigidas se reservan desde la aplicación con un máximo de 48 horas de antelación. Si una persona no acude a tres clases reservadas en el mismo mes, no podrá reservar durante una semana. Cada clase tiene un aforo máximo de 25 personas. Es obligatorio usar toalla en todas las máquinas. Las taquillas son de uso diario y se vacían cada noche a las 23:30. La piscina climatizada está a 28 grados y el uso de gorro es obligatorio. Para darse de baja hay que avisar con 15 días de antelación al inicio del mes siguiente."
+        }
+      ]
+    },
+    {
+      "id": "val-15",
+      "question": "¿A qué temperatura está la piscina?",
+      "answer": "La piscina está a 28 grados.",
+      "reference_answer": "28 grados",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": 0.5,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "gimnasio_vertice.txt",
+          "page": 1,
+          "text": "Normas de uso del Gimnasio Vértice (documento ficticio de validación) El gimnasio abre todos los días del año de 06:00 a 23:00, salvo el 25 de diciembre y el 1 de enero, que permanece cerrado. La cuota mensual básica es de 34 euros y la matrícula de alta cuesta 20 euros. Los menores de 16 años no pueden acceder a la sala de musculación. Las clases dirigidas se reservan desde la aplicación con un máximo de 48 horas de antelación. Si una persona no acude a tres clases reservadas en el mismo mes, no podrá reservar durante una semana. Cada clase tiene un aforo máximo de 25 personas. Es obligatorio usar toalla en todas las máquinas. Las taquillas son de uso diario y se vacían cada noche a las 23:30. La piscina climatizada está a 28 grados y el uso de gorro es obligatorio. Para darse de baja hay que avisar con 15 días de antelación al inicio del mes siguiente."
+        }
+      ]
+    },
+    {
+      "id": "val-16",
+      "question": "¿Con cuántos días de antelación hay que avisar para darse de baja del gimnasio?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "15 días",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.0,
+      "reference_recall": 0.0,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-17",
+      "question": "¿Desde qué edad se puede usar la sala de musculación?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "16 años",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.0,
+      "reference_recall": 0.0,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-18",
+      "question": "¿Cuánto cuesta la matrícula del gimnasio?",
+      "answer": "La matrícula de alta cuesta 20 euros.",
+      "reference_answer": "20 euros",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.4444444444444445,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "gimnasio_vertice.txt",
+          "page": 1,
+          "text": "Normas de uso del Gimnasio Vértice (documento ficticio de validación) El gimnasio abre todos los días del año de 06:00 a 23:00, salvo el 25 de diciembre y el 1 de enero, que permanece cerrado. La cuota mensual básica es de 34 euros y la matrícula de alta cuesta 20 euros. Los menores de 16 años no pueden acceder a la sala de musculación. Las clases dirigidas se reservan desde la aplicación con un máximo de 48 horas de antelación. Si una persona no acude a tres clases reservadas en el mismo mes, no podrá reservar durante una semana. Cada clase tiene un aforo máximo de 25 personas. Es obligatorio usar toalla en todas las máquinas. Las taquillas son de uso diario y se vacían cada noche a las 23:30. La piscina climatizada está a 28 grados y el uso de gorro es obligatorio. Para darse de baja hay que avisar con 15 días de antelación al inicio del mes siguiente."
+        }
+      ]
+    },
+    {
+      "id": "val-19",
+      "question": "¿Cuánto cuesta la cuota anual del gimnasio?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-20",
+      "question": "¿La biblioteca presta libros electrónicos?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-21",
+      "question": "¿Cuál es la dirección postal de la biblioteca?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-22",
+      "question": "¿El gimnasio tiene parking para clientes?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-23",
+      "question": "¿Quién es el director de la biblioteca?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-24",
+      "question": "¿Cuántas calorías se queman en una clase de spinning?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-25",
+      "question": "¿Qué multa económica hay que pagar en Orbe por superar el límite de la API?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-26",
+      "question": "¿Cuánto cuesta una consulta general en la clínica veterinaria?",
+      "answer": "Una consulta general en la clínica veterinaria cuesta 35 euros.",
+      "reference_answer": "35 euros",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.33333333333333337,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "clinica_veterinaria.pdf",
+          "page": 1,
+          "text": "Clínica Veterinaria Alba: información para clientes La Clínica Veterinaria Alba es un centro ficticio creado como conjunto de validación. Ningún dato es real. Consultas La consulta general cuesta 35 euros y dura aproximadamente 20 minutos. La primera consulta de un cachorro incluye una revisión completa y el plan de vacunación. Las citas se piden por teléfono o en la recepción. Urgencias El servicio de urgencias funciona las 24 horas, todos los días del año. Fuera del horario de consulta, la atención de urgencia tiene un recargo de 40 euros. Horario de consulta De lunes a viernes, de 09:00 a 20:00. Los sábados, de 10:00 a 13:00."
+        }
+      ]
+    },
+    {
+      "id": "val-27",
+      "question": "¿Cuánto dura aproximadamente una consulta veterinaria?",
+      "answer": "Aproximadamente 20 minutos.",
+      "reference_answer": "20 minutos",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": 0.8,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "clinica_veterinaria.pdf",
+          "page": 1,
+          "text": "Clínica Veterinaria Alba: información para clientes La Clínica Veterinaria Alba es un centro ficticio creado como conjunto de validación. Ningún dato es real. Consultas La consulta general cuesta 35 euros y dura aproximadamente 20 minutos. La primera consulta de un cachorro incluye una revisión completa y el plan de vacunación. Las citas se piden por teléfono o en la recepción. Urgencias El servicio de urgencias funciona las 24 horas, todos los días del año. Fuera del horario de consulta, la atención de urgencia tiene un recargo de 40 euros. Horario de consulta De lunes a viernes, de 09:00 a 20:00. Los sábados, de 10:00 a 13:00."
+        }
+      ]
+    },
+    {
+      "id": "val-28",
+      "question": "¿Cuál es el recargo por una urgencia fuera del horario de consulta?",
+      "answer": "El recargo por una urgencia fuera del horario de consulta es de 40 euros.",
+      "reference_answer": "40 euros",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.25,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "clinica_veterinaria.pdf",
+          "page": 1,
+          "text": "Clínica Veterinaria Alba: información para clientes La Clínica Veterinaria Alba es un centro ficticio creado como conjunto de validación. Ningún dato es real. Consultas La consulta general cuesta 35 euros y dura aproximadamente 20 minutos. La primera consulta de un cachorro incluye una revisión completa y el plan de vacunación. Las citas se piden por teléfono o en la recepción. Urgencias El servicio de urgencias funciona las 24 horas, todos los días del año. Fuera del horario de consulta, la atención de urgencia tiene un recargo de 40 euros. Horario de consulta De lunes a viernes, de 09:00 a 20:00. Los sábados, de 10:00 a 13:00."
+        }
+      ]
+    },
+    {
+      "id": "val-29",
+      "question": "¿Qué horario tiene la clínica los sábados?",
+      "answer": "Los sábados, la clínica veterinaria abre de 10:00 a 13:00.",
+      "reference_answer": "de 10:00 a 13:00",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": 0.6666666666666666,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "clinica_veterinaria.pdf",
+          "page": 1,
+          "text": "Clínica Veterinaria Alba: información para clientes La Clínica Veterinaria Alba es un centro ficticio creado como conjunto de validación. Ningún dato es real. Consultas La consulta general cuesta 35 euros y dura aproximadamente 20 minutos. La primera consulta de un cachorro incluye una revisión completa y el plan de vacunación. Las citas se piden por teléfono o en la recepción. Urgencias El servicio de urgencias funciona las 24 horas, todos los días del año. Fuera del horario de consulta, la atención de urgencia tiene un recargo de 40 euros. Horario de consulta De lunes a viernes, de 09:00 a 20:00. Los sábados, de 10:00 a 13:00."
+        }
+      ]
+    },
+    {
+      "id": "val-30",
+      "question": "¿Cada cuánto hay que renovar la vacuna antirrábica?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "cada año",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.0,
+      "reference_recall": 0.0,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-31",
+      "question": "¿Cuánto cuesta ponerle el microchip a un perro?",
+      "answer": "30 euros",
+      "reference_answer": "30 euros",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": 1.0,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "clinica_veterinaria.pdf",
+          "page": 2,
+          "text": "Vacunas y microchip La vacuna antirrábica es obligatoria para perros y se renueva cada año. La implantación del microchip cuesta 30 euros e incluye el registro en la base de datos autonómica. Hospitalización Cada día de hospitalización cuesta 45 euros. Las visitas a animales hospitalizados se permiten de 17:00 a 18:00, con un máximo de dos personas por animal. Pagos y cancelaciones Se acepta pago en efectivo, con tarjeta y mediante Bizum. Las citas deben cancelarse con al menos 24 horas de antelación; si no, se cobra el 50 % de la consulta."
+        }
+      ]
+    },
+    {
+      "id": "val-32",
+      "question": "¿Cuál es el precio diario de la hospitalización?",
+      "answer": "El precio diario de la hospitalización es de 45 euros.",
+      "reference_answer": "45 euros",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.33333333333333337,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "clinica_veterinaria.pdf",
+          "page": 2,
+          "text": "Vacunas y microchip La vacuna antirrábica es obligatoria para perros y se renueva cada año. La implantación del microchip cuesta 30 euros e incluye el registro en la base de datos autonómica. Hospitalización Cada día de hospitalización cuesta 45 euros. Las visitas a animales hospitalizados se permiten de 17:00 a 18:00, con un máximo de dos personas por animal. Pagos y cancelaciones Se acepta pago en efectivo, con tarjeta y mediante Bizum. Las citas deben cancelarse con al menos 24 horas de antelación; si no, se cobra el 50 % de la consulta."
+        }
+      ]
+    },
+    {
+      "id": "val-33",
+      "question": "¿Cuántas personas pueden visitar a un animal hospitalizado?",
+      "answer": "Dos personas por animal pueden visitar a los animales hospitalizados.",
+      "reference_answer": "dos personas",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.33333333333333337,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "clinica_veterinaria.pdf",
+          "page": 2,
+          "text": "Vacunas y microchip La vacuna antirrábica es obligatoria para perros y se renueva cada año. La implantación del microchip cuesta 30 euros e incluye el registro en la base de datos autonómica. Hospitalización Cada día de hospitalización cuesta 45 euros. Las visitas a animales hospitalizados se permiten de 17:00 a 18:00, con un máximo de dos personas por animal. Pagos y cancelaciones Se acepta pago en efectivo, con tarjeta y mediante Bizum. Las citas deben cancelarse con al menos 24 horas de antelación; si no, se cobra el 50 % de la consulta."
+        }
+      ]
+    },
+    {
+      "id": "val-34",
+      "question": "¿Qué formas de pago acepta la clínica veterinaria?",
+      "answer": "La clínica veterinaria acepta pago en efectivo, con tarjeta y mediante Bizum.",
+      "reference_answer": "efectivo, tarjeta y Bizum",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": 0.5,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "clinica_veterinaria.pdf",
+          "page": 2,
+          "text": "Vacunas y microchip La vacuna antirrábica es obligatoria para perros y se renueva cada año. La implantación del microchip cuesta 30 euros e incluye el registro en la base de datos autonómica. Hospitalización Cada día de hospitalización cuesta 45 euros. Las visitas a animales hospitalizados se permiten de 17:00 a 18:00, con un máximo de dos personas por animal. Pagos y cancelaciones Se acepta pago en efectivo, con tarjeta y mediante Bizum. Las citas deben cancelarse con al menos 24 horas de antelación; si no, se cobra el 50 % de la consulta."
+        }
+      ]
+    },
+    {
+      "id": "val-35",
+      "question": "¿Qué pasa si no cancelo una cita veterinaria con 24 horas de antelación?",
+      "answer": "Si no se cancela una cita veterinaria con al menos 24 horas de antelación, se cobra el 50 % de la consulta.",
+      "reference_answer": "se cobra el 50 % de la consulta",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": 0.5,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "clinica_veterinaria.pdf",
+          "page": 2,
+          "text": "Vacunas y microchip La vacuna antirrábica es obligatoria para perros y se renueva cada año. La implantación del microchip cuesta 30 euros e incluye el registro en la base de datos autonómica. Hospitalización Cada día de hospitalización cuesta 45 euros. Las visitas a animales hospitalizados se permiten de 17:00 a 18:00, con un máximo de dos personas por animal. Pagos y cancelaciones Se acepta pago en efectivo, con tarjeta y mediante Bizum. Las citas deben cancelarse con al menos 24 horas de antelación; si no, se cobra el 50 % de la consulta."
+        }
+      ]
+    },
+    {
+      "id": "val-36",
+      "question": "¿Cuánto cuesta el billete sencillo del autobús?",
+      "answer": "El billete sencillo cuesta 1,50 euros.",
+      "reference_answer": "1,50 euros",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": 0.6,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "tarifas_bus_ria.md",
+          "page": 1,
+          "text": "Tarifas y normas del Bus Ría > Tarifas\n| Título | Precio | Validez | | --- | --- | --- | | Billete sencillo | 1,50 euros | Un viaje | | Bono 10 viajes | 9 euros | Sin caducidad | | Abono mensual | 32 euros | 30 días desde la primera validación | | Abono joven (hasta 25 años) | 18 euros | 30 días desde la primera validación | Los menores de 6 años viajan gratis acompañados de un adulto. Los transbordos entre líneas son gratuitos durante 45 minutos desde la primera validación."
+        }
+      ]
+    },
+    {
+      "id": "val-37",
+      "question": "¿Cuál es el precio del bono de 10 viajes?",
+      "answer": "El precio del bono de 10 viajes es de 9 euros.",
+      "reference_answer": "9 euros",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.3076923076923077,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "tarifas_bus_ria.md",
+          "page": 1,
+          "text": "Tarifas y normas del Bus Ría > Tarifas\n| Título | Precio | Validez | | --- | --- | --- | | Billete sencillo | 1,50 euros | Un viaje | | Bono 10 viajes | 9 euros | Sin caducidad | | Abono mensual | 32 euros | 30 días desde la primera validación | | Abono joven (hasta 25 años) | 18 euros | 30 días desde la primera validación | Los menores de 6 años viajan gratis acompañados de un adulto. Los transbordos entre líneas son gratuitos durante 45 minutos desde la primera validación."
+        }
+      ]
+    },
+    {
+      "id": "val-38",
+      "question": "¿Cuánto cuesta el abono joven del bus?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "18 euros",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.0,
+      "reference_recall": 0.0,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-39",
+      "question": "¿Hasta qué edad se puede usar el abono joven?",
+      "answer": "El abono joven está disponible para personas hasta los 25 años.",
+      "reference_answer": "hasta 25 años",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.42857142857142855,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "tarifas_bus_ria.md",
+          "page": 1,
+          "text": "Tarifas y normas del Bus Ría > Tarifas\n| Título | Precio | Validez | | --- | --- | --- | | Billete sencillo | 1,50 euros | Un viaje | | Bono 10 viajes | 9 euros | Sin caducidad | | Abono mensual | 32 euros | 30 días desde la primera validación | | Abono joven (hasta 25 años) | 18 euros | 30 días desde la primera validación | Los menores de 6 años viajan gratis acompañados de un adulto. Los transbordos entre líneas son gratuitos durante 45 minutos desde la primera validación."
+        }
+      ]
+    },
+    {
+      "id": "val-40",
+      "question": "¿Durante cuánto tiempo son gratuitos los transbordos?",
+      "answer": "Los transbordos entre líneas son gratuitos durante 45 minutos desde la primera validación.",
+      "reference_answer": "45 minutos",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.2666666666666667,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "tarifas_bus_ria.md",
+          "page": 1,
+          "text": "Tarifas y normas del Bus Ría > Tarifas\n| Título | Precio | Validez | | --- | --- | --- | | Billete sencillo | 1,50 euros | Un viaje | | Bono 10 viajes | 9 euros | Sin caducidad | | Abono mensual | 32 euros | 30 días desde la primera validación | | Abono joven (hasta 25 años) | 18 euros | 30 días desde la primera validación | Los menores de 6 años viajan gratis acompañados de un adulto. Los transbordos entre líneas son gratuitos durante 45 minutos desde la primera validación."
+        }
+      ]
+    },
+    {
+      "id": "val-41",
+      "question": "¿Qué días funciona la línea nocturna N1?",
+      "answer": "La línea nocturna N1 funciona los viernes y sábados, con servicios desde las 23:30 hasta las 03:30, con salidas cada 40 minutos.",
+      "reference_answer": "viernes y sábados",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": false,
+      "correct_recall": true,
+      "answer_token_f1": 0.2222222222222222,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "tarifas_bus_ria.md",
+          "page": 1,
+          "text": "Tarifas y normas del Bus Ría > Horarios\nLas líneas diurnas funcionan de 06:30 a 23:00. Los viernes y sábados hay un servicio nocturno, la línea N1, de 23:30 a 03:30, con salidas cada 40 minutos."
+        }
+      ]
+    },
+    {
+      "id": "val-42",
+      "question": "¿Con qué frecuencia pasa el autobús nocturno?",
+      "answer": "El autobús nocturno, la línea N1, pasa cada 40 minutos.",
+      "reference_answer": "cada 40 minutos",
+      "should_abstain": false,
+      "abstained": false,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": 0.4615384615384615,
+      "reference_recall": 1.0,
+      "citation_count": 1,
+      "evidence_terms_covered": true,
+      "faithfulness_judge": null,
+      "citations": [
+        {
+          "source": "tarifas_bus_ria.md",
+          "page": 1,
+          "text": "Tarifas y normas del Bus Ría > Horarios\nLas líneas diurnas funcionan de 06:30 a 23:00. Los viernes y sábados hay un servicio nocturno, la línea N1, de 23:30 a 03:30, con salidas cada 40 minutos."
+        }
+      ]
+    },
+    {
+      "id": "val-43",
+      "question": "¿Puedo subir al bus con una bicicleta normal que no es plegable?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "No, las bicicletas no plegables no pueden subir",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.13333333333333333,
+      "reference_recall": 0.2,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-44",
+      "question": "¿Cuántos días se guardan los objetos perdidos en el autobús?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "30 días",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.0,
+      "reference_recall": 0.0,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-45",
+      "question": "¿A partir de qué edad pagan billete los niños en el autobús?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "6 años",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.0,
+      "reference_recall": 0.0,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-46",
+      "question": "¿Se pueden llevar perros al gimnasio Vértice?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-47",
+      "question": "¿Cuánto cuesta el abono anual del autobús?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-48",
+      "question": "¿Cuánto cuesta la vacuna antirrábica?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-49",
+      "question": "¿La clínica veterinaria atiende a domicilio?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-50",
+      "question": "¿Hay línea nocturna los domingos?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-51",
+      "question": "¿Cuántos veterinarios trabajan en la clínica Alba?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-52",
+      "question": "¿Cuál es el teléfono de la clínica veterinaria?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-53",
+      "question": "¿Se puede pagar el bus con tarjeta bancaria?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-54",
+      "question": "¿Cuántos libros electrónicos tiene la biblioteca Lumen?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-55",
+      "question": "¿Qué precio tiene la entrada de un día al gimnasio Vértice?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-56",
+      "question": "¿Cuánto cuesta imprimir una página en la biblioteca si aún no he llegado al límite gratuito?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "Sin coste",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.0,
+      "reference_recall": 0.0,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-57",
+      "question": "¿Cuántos días se pueden tener prestadas las películas en DVD?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "7 días",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.0,
+      "reference_recall": 0.0,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-58",
+      "question": "¿Cuántas plazas tiene el aparcamiento de la clínica veterinaria?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "",
+      "should_abstain": true,
+      "abstained": true,
+      "correct": true,
+      "correct_recall": true,
+      "answer_token_f1": null,
+      "reference_recall": null,
+      "citation_count": 0,
+      "evidence_terms_covered": null,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-59",
+      "question": "¿Cuánto tiempo dura la validez del abono mensual del bus?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "30 días desde la primera validación",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.0,
+      "reference_recall": 0.0,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    },
+    {
+      "id": "val-60",
+      "question": "¿Hasta qué hora abre la sala de lectura los sábados?",
+      "answer": "No lo sé con los documentos disponibles.",
+      "reference_answer": "hasta las 21:00",
+      "should_abstain": false,
+      "abstained": true,
+      "correct": false,
+      "correct_recall": false,
+      "answer_token_f1": 0.0,
+      "reference_recall": 0.0,
+      "citation_count": 0,
+      "evidence_terms_covered": false,
+      "faithfulness_judge": null,
+      "citations": []
+    }
+  ]
+}
