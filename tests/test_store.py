@@ -87,3 +87,28 @@ class TestDocumentStore:
     def test_degenerate_questions_do_not_crash(self, store, question):
         store.add(chunks('a.md', 'contenido'))
         assert isinstance(store.search(question, 3), list)
+
+
+def test_collection_name_is_per_model():
+    from app.retrieval.store import collection_name
+
+    assert collection_name('sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2') == \
+        'documents-paraphrase-multilingual-minilm-l12-v2'
+    assert collection_name('intfloat/multilingual-e5-small') != collection_name('a/otro')
+
+
+def test_embedding_prefixes_are_applied(tmp_path, monkeypatch):
+    from app.retrieval.store import DocumentStore
+
+    seen = []
+
+    def embed(texts):
+        seen.extend(texts)
+        return [[1.0, 0.0, 0.0] for _ in texts]
+
+    monkeypatch.setattr(settings, 'embedding_query_prefix', 'query: ')
+    monkeypatch.setattr(settings, 'embedding_passage_prefix', 'passage: ')
+    local = DocumentStore(path=str(tmp_path / 'c'), embedding_function=embed)
+    local.add(chunks('a.md', 'texto'))
+    local.search('pregunta', 1)
+    assert seen == ['passage: texto', 'query: pregunta']

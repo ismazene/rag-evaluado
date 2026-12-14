@@ -65,6 +65,11 @@ class BM25:
         return result
 
 
+def collection_name(model: str) -> str:
+    slug = re.sub(r'[^a-zA-Z0-9]+', '-', model.split('/')[-1]).strip('-').lower()
+    return f'documents-{slug}'[:60]
+
+
 def _embedding_function():
     from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
 
@@ -80,9 +85,13 @@ class DocumentStore:
         path = path or settings.chroma_dir
         Path(path).mkdir(parents=True, exist_ok=True)
         self.client = chromadb.PersistentClient(path=path)
+        # Una colección por modelo: los vectores de modelos distintos no son comparables entre sí.
+        # Los vectores se calculan aquí (no en Chroma) para poder añadir prefijos distintos a pregunta y
+        # fragmento, que modelos como E5 necesitan ("query: " / "passage: ").
+        self.embed = embedding_function or _embedding_function()
         self.collection = self.client.get_or_create_collection(
-            name='documents',
-            embedding_function=embedding_function or _embedding_function(),
+            name=collection_name(settings.embedding_model),
+            embedding_function=None,
             metadata={'hnsw:space': 'cosine'},
         )
         self._lock = threading.RLock()
@@ -98,6 +107,7 @@ class DocumentStore:
             self.collection.upsert(
                 ids=ids,
                 documents=[item.text for item in chunks],
+                embeddings=self.embed([settings.embedding_passage_prefix + item.text for item in chunks]),
                 metadatas=[{'source': item.source, 'page': item.page, 'index': item.index, 'section': item.section} for item in chunks],
             )
             self._bm25 = None
@@ -144,7 +154,8 @@ class DocumentStore:
             return []
         pool = min(total, max(limit * 4, 20))
 
-        dense = self.collection.query(query_texts=[question], n_results=pool, include=['distances'])
+        query_vector = self.embed([settings.embedding_query_prefix + question])
+        dense = self.collection.query(query_embeddings=query_vector, n_results=pool, include=['distances'])
         dense_rank = {chunk_id: rank for rank, chunk_id in enumerate(dense['ids'][0])}
         dense_distance = dict(zip(dense['ids'][0], dense['distances'][0]))
 

@@ -12,7 +12,9 @@ Leer esto primero: resume la sesión que llevó el proyecto a v1.0. Lo de debajo
 - **Docker**: usuario no root (uid 1000), sin `--reload`, healthchecks, volumen `hf_cache` nuevo. Un `data/chroma` creado por la imagen antigua (root) no es escribible: borrarlo y reindexar.
 - **Pruebas**: pytest, 105 offline (94 % de cobertura en CI, Hypothesis) + 4 e2e (`pytest -m e2e`, con `RAG_API_URL`). CI en `.github/workflows/ci.yml` (no ejecutado todavía en GitHub: falta push).
 - **UI**: panel y chat rediseñados (oscuro + dorado, sin marcas de terceros), lista/borrado de documentos, citas clicables, tabla de resultados por caso. Verificado en Chrome contra la API real.
-- Pendiente: sinónimos (`orbe-09`), corpus público real, juez independiente, licencia, push (solo si Ismael lo pide).
+- E4 (mpnet) 88,6 % y E6 (e5-small, umbral 0,21 calibrado en desarrollo) 97,1 % en desarrollo pero 92 % y 1/7 inventada en validación: ambos descartados. Se mantiene MiniLM. El almacén calcula los embeddings él mismo (prefijos configurables) y usa una colección por modelo; con MiniLM reproduce exactamente E2.
+- Licencia MIT añadida. Subido a GitHub con CI en verde.
+- Pendiente: ampliar validación, corpus público real, juez independiente.
 
 Este es el registro de continuidad del proyecto. Léelo antes de modificar código. El usuario pidió autonomía, documentación persistente y que el dashboard muestre el avance para no tener que preguntar por el estado.
 

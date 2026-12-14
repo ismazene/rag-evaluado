@@ -1,6 +1,6 @@
 {
   "project": "RAG Evaluado",
-  "updated_at": "2026-12-14T17:09:47.051382+01:00",
+  "updated_at": "2026-12-14T17:03:23.602447+00:00",
   "agents": {
     "primary": 1,
     "delegated": 0,
@@ -42,9 +42,9 @@
     }
   },
   "current": {
-    "title": "Versión 1.0 · medida y validada",
-    "state": "Completado",
-    "detail": "Fragmentos por sección y búsqueda híbrida (vectorial + BM25). 94,3 % de acierto en Orbe y 25/25 en el conjunto de validación, sin respuestas inventadas."
+    "title": "Evaluación completada · resultados actualizados",
+    "state": "En curso",
+    "detail": "La pasada terminó. Se guardaron las métricas y el dashboard ya compara esta ejecución con las anteriores."
   },
   "stages": [
     {
@@ -75,7 +75,7 @@
     {
       "name": "Evaluación y métricas",
       "state": "Completado",
-      "detail": "35 casos de desarrollo + 25 de validación con documentos no vistos; informes en reports/experimentos."
+      "detail": "35 casos medidos con umbral 0.21; informe guardado en reports/latest.json."
     },
     {
       "name": "Chat RAG para usuarios",
@@ -113,35 +113,35 @@
   ],
   "activity": [
     {
+      "time": "17:03",
+      "text": "Evaluación guardada: umbral 0.21, acierto 60.0%, falsas abstenciones 0.0%."
+    },
+    {
+      "time": "16:58",
+      "text": "Evaluación automática iniciada desde el proyecto."
+    },
+    {
+      "time": "16:57",
+      "text": "Evaluación guardada: umbral 0.75, acierto 57.1%, falsas abstenciones 3.5%."
+    },
+    {
+      "time": "16:53",
+      "text": "Evaluación automática iniciada desde el proyecto."
+    },
+    {
+      "time": "16:52",
+      "text": "Evaluación guardada: umbral 0.75, acierto 62.9%, falsas abstenciones 3.5%."
+    },
+    {
+      "time": "16:47",
+      "text": "Evaluación automática iniciada desde el proyecto."
+    },
+    {
       "time": "17:09",
       "text": "Versión 1.0: búsqueda híbrida, validación con documentos nuevos, 109 pruebas y CI."
     },
     {
       "time": "16:07",
-      "text": "Evaluación guardada: umbral 0.75, acierto 57.1%, falsas abstenciones 3.5%."
-    },
-    {
-      "time": "16:03",
-      "text": "Evaluación automática iniciada desde el proyecto."
-    },
-    {
-      "time": "15:41",
-      "text": "Evaluación guardada: umbral 0.75, acierto 57.1%, falsas abstenciones 3.5%."
-    },
-    {
-      "time": "15:37",
-      "text": "Evaluación automática iniciada desde el proyecto."
-    },
-    {
-      "time": "15:37",
-      "text": "Evaluación guardada: umbral 0.75, acierto 71.4%, falsas abstenciones 3.5%."
-    },
-    {
-      "time": "15:33",
-      "text": "Evaluación automática iniciada desde el proyecto."
-    },
-    {
-      "time": "15:32",
       "text": "Evaluación guardada: umbral 0.75, acierto 57.1%, falsas abstenciones 3.5%."
     }
   ],
@@ -214,6 +214,24 @@
         "unsupported_answer_rate_on_unanswerable": 0.1667
       },
       {
+        "name": "E4 · embeddings mpnet (descartado)",
+        "threshold": 0.75,
+        "accuracy_rate": 0.6286,
+        "accuracy_rate_recall": 0.8857,
+        "answerable_mean_token_f1": 0.5208,
+        "citation_evidence_anchor_rate": 0.931,
+        "false_abstention_rate_on_answerable": 0.0345
+      },
+      {
+        "name": "E6 · embeddings E5 (descartado en validación)",
+        "threshold": 0.21,
+        "accuracy_rate": 0.6,
+        "accuracy_rate_recall": 0.9714,
+        "answerable_mean_token_f1": 0.5221,
+        "citation_evidence_anchor_rate": 1.0,
+        "false_abstention_rate_on_answerable": 0.0
+      },
+      {
         "name": "v1.0 · versión final",
         "accuracy_rate": 0.5714,
         "accuracy_rate_recall": 0.9429,
@@ -224,8 +242,8 @@
       }
     ],
     "run_state": "completed",
-    "run_finished_at": "2026-12-14T16:07:40.559986+00:00",
-    "run_started_at": "2026-12-14T16:03:08.061088+00:00",
+    "run_finished_at": "2026-12-14T17:03:23.602414+00:00",
+    "run_started_at": "2026-12-14T16:58:53.401437+00:00",
     "accuracy_rate_recall": 0.9429,
     "answerable_mean_reference_recall": 0.9569
   }

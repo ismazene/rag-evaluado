@@ -16,7 +16,7 @@ docker compose up -d --build                      # arrancar todo
 docker compose exec ollama ollama pull qwen2.5:3b # primera vez
 docker compose exec -T api python -m app.evaluation.runner --no-judge   # evaluación de 35 casos (varios minutos)
 docker compose exec -T api python -m app.evaluation.runner --no-judge --dataset evals/holdout.jsonl   # validación (indexar antes los 3 documentos de evals/)
-pip install -r requirements-dev.txt; ruff check app tests; pytest --cov   # 105 pruebas offline
+pip install -r requirements-dev.txt; ruff check app tests; pytest --cov   # 107 pruebas offline
 pytest -m e2e                                                             # contra la pila real
 ```
 
@@ -41,4 +41,4 @@ pytest -m e2e                                                             # cont
 
 ## Pendiente
 
-Sinónimos/embeddings más fuertes (`orbe-09`), corpus público real, juez de fidelidad independiente, licencia.
+Ampliar el conjunto de validación, corpus público real, juez de fidelidad independiente. `orbe-09` se dejó como abstención a propósito (ver E4/E6 en el README).

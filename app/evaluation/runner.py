@@ -270,6 +270,8 @@ async def _run_evaluation(dataset_path: Path = DEFAULT_DATASET, use_judge: bool 
         'faithfulness_note': 'The local Ollama model judges its own answers, so this score is a useful signal, not an independent ground truth.',
         'generated_at': datetime.now(UTC).isoformat(),
         'model': settings.ollama_model,
+        'embedding_model': settings.embedding_model,
+        'retrieval': {'top_k': settings.top_k, 'max_distance': settings.max_distance, 'min_lexical_score': settings.min_lexical_score},
         'results': results,
     }
     DEFAULT_REPORTS.mkdir(parents=True, exist_ok=True)

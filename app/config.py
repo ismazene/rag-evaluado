@@ -8,6 +8,9 @@ class Settings(BaseSettings):
     documents_dir: str = 'data/documents'
     chroma_dir: str = 'data/chroma'
     embedding_model: str = 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2'
+    # Prefijos que algunos modelos esperan (E5: 'query: ' y 'passage: '). Vacíos para MiniLM.
+    embedding_query_prefix: str = ''
+    embedding_passage_prefix: str = ''
     ollama_base_url: str = 'http://ollama:11434'
     ollama_model: str = 'qwen2.5:3b'
     ollama_timeout: float = Field(default=120.0, gt=0)

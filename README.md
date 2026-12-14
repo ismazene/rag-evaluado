@@ -74,7 +74,7 @@ app/retrieval/     búsqueda híbrida (store.py) y generación con citas (answer
 app/evaluation/    métricas y runner reproducible
 app/static/        panel y chat web (HTML/JS sin dependencias)
 evals/             corpus de desarrollo (Orbe) y conjunto de validación (holdout/)
-tests/             109 pruebas: unitarias, de propiedades, de API y extremo a extremo
+tests/             111 pruebas: unitarias, de propiedades, de API y extremo a extremo
 reports/           informes medidos en JSON; reports/experimentos guarda cada paso
 .github/workflows/ CI: lint, pruebas con cobertura y construcción de la imagen
 ```
@@ -138,13 +138,22 @@ Pasos medidos, cambiando una sola cosa cada vez (informes en `reports/experiment
 | E2 | + búsqueda híbrida BM25 | **94,3 %** | 57,1 % | **3,4 %** | **0 %** |
 | E3 | + prompt de sistema "respuestas breves" | 85,7 % | 71,4 % | 3,4 % | **16,7 %** |
 | E3b | E2 + análisis robusto de la salida | 94,3 % | 57,1 % | 3,4 % | 0 % |
+| E4 | E3b con embeddings `paraphrase-multilingual-mpnet-base-v2` | 88,6 % | 62,9 % | 3,4 % | 0 % |
+| E6 | E3b con embeddings `multilingual-e5-small` (umbral 0,21) | 97,1 % | 60,0 % | 0 % | 0 % |
 
 **E3 se descartó**: subió el F1 porque las respuestas eran más cortas, pero inventó una respuesta en 1 de las 6 preguntas sin fuente. En este proyecto una respuesta inventada pesa más que una abstención de más.
+
+**E4 y E6 se descartaron** (intentos de resolver `orbe-09` con un modelo de embeddings más potente, sin tocar umbrales a mano):
+
+- mpnet empeoró en desarrollo (88,6 %).
+- E5 parecía la mejor versión en desarrollo (97,1 %, `orbe-09` resuelta, 0 falsas abstenciones). Pero en el **conjunto de validación bajó al 92 % e inventó 1 respuesta de 7**: a "¿cuánto cuesta la cuota anual del gimnasio?" contestó con la cuota mensual. Era sobreajuste al conjunto de desarrollo, y el conjunto de validación existe precisamente para detectarlo.
+
+El código admite cualquiera de esos modelos (`EMBEDDING_MODEL`, `EMBEDDING_QUERY_PREFIX`, `EMBEDDING_PASSAGE_PREFIX`; cada modelo usa su propia colección), pero el valor por defecto sigue siendo MiniLM.
 
 Lectura honesta:
 
 - Los dos fallos que quedan en desarrollo son reales: `orbe-09` se abstiene porque la pregunta dice "permite como máximo" y el texto "admite hasta" (ni la vía semántica ni la léxica llegan al umbral); `orbe-29` responde "máximo de 7 días" donde la referencia dice "hasta 7 días" (respuesta correcta, pero la métrica no lo reconoce).
-- No se bajaron los umbrales para arreglar `orbe-09`: habría sido ajustar el sistema a una pregunta concreta.
+- `orbe-09` se puede "arreglar" bajando un umbral o cambiando de modelo, pero las dos vías se probaron o se descartaron por ajustarse a una pregunta concreta o por empeorar la seguridad en validación. Se prefiere una abstención de más a una respuesta inventada.
 - Los corpus son sintéticos y pequeños; los porcentajes tienen un margen de error amplio. El 100 % de validación son 25 casos, no una garantía.
 - El juez de fidelidad (el mismo modelo evaluándose a sí mismo) no se usó en estas cifras.
 
@@ -154,7 +163,7 @@ Lectura honesta:
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements-dev.txt
 ruff check app tests
-pytest --cov                 # 105 pruebas offline, cobertura 94 % en CI
+pytest --cov                 # 107 pruebas offline, cobertura 94 % en CI
 pytest -m e2e                # 4 pruebas contra la pila real (API + Ollama levantados)
 ```
 
@@ -177,11 +186,15 @@ pytest -m e2e                # 4 pruebas contra la pila real (API + Ollama levan
 
 ## 8. Pendiente
 
-1. Normalizar sinónimos frecuentes ("permite/admite", "máximo/hasta") o probar un modelo de embeddings más fuerte, validando siempre en el conjunto de validación.
+1. Ampliar el conjunto de validación: con 25 casos, un solo fallo mueve el resultado 4 puntos.
 2. Un corpus público real con licencia clara y preguntas revisadas por una persona.
 3. Juez de fidelidad con un modelo distinto del que responde.
-4. Decidir licencia.
+4. Con un modelo de embeddings más fuerte (E5), añadir una comprobación de que la respuesta contesta a lo que se pregunta (cuota anual frente a mensual) antes de adoptarlo.
 
-## 9. Autoría y asistencia
+## 9. Licencia
+
+MIT. Ver [LICENSE](LICENSE).
+
+## 10. Autoría y asistencia
 
 Proyecto de portfolio dirigido por Ismael: él define el objetivo, las prioridades y acepta los resultados. La implementación y revisión se hicieron con asistencia de IA (Codex y Claude Code). Las cifras proceden de ejecuciones guardadas en `reports/`; los corpus son sintéticos y no contienen datos reales. El diseño visual del panel y el chat está inspirado en la estética de plataformas de inteligencia (fondo oscuro, acento dorado), sin usar marcas ni recursos de terceros.
